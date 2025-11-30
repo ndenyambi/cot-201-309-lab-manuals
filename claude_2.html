@@ -3195,61 +3195,65 @@
 
         // PDF Download functionality
         const downloadBtn = document.getElementById("download-btn");
+
         downloadBtn.addEventListener("click", async () => {
           downloadBtn.disabled = true;
           downloadBtn.textContent = "⏳ Generating PDF...";
 
-          // Wait for Tailwind to fully load
+          // Small delay to make sure fonts / Tailwind styles are fully applied
           await new Promise((resolve) => setTimeout(resolve, 500));
 
-          const element = document.getElementById("manual");
-          const pages = element.querySelectorAll(".page");
+          const manual = document.getElementById("manual");
+          const pages = manual.querySelectorAll(".page");
 
-          // Create PDF with first page
-          const opt = {
-            margin: 0,
-            filename: "COT201_Workshop_Practice_I_Lab_Manual.pdf",
-            image: { type: "jpeg", quality: 0.95 },
-            html2canvas: {
-              scale: 2,
-              useCORS: true,
-              letterRendering: true,
-              logging: false,
-              windowWidth: 794, // A4 width in pixels at 96 DPI
-              windowHeight: 1123, // A4 height in pixels at 96 DPI
-            },
-            jsPDF: {
-              unit: "mm",
-              format: "a4",
-              orientation: "portrait",
-              compress: true,
-            },
-          };
+          if (!pages.length) {
+            console.error("No .page elements found inside #manual");
+            downloadBtn.textContent = "❌ No pages found";
+            setTimeout(() => {
+              downloadBtn.textContent = "📥 Download PDF";
+              downloadBtn.disabled = false;
+            }, 3000);
+            return;
+          }
+
+          // jsPDF comes from html2pdf.bundle via window.jspdf.jsPDF
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({
+            unit: "mm",
+            format: "a4",
+            orientation: "portrait",
+            compress: true,
+          });
 
           try {
-            // Generate PDF page by page
-            const pdf = html2pdf().set(opt).from(pages[0]);
-            let worker = await pdf.toPdf().get("pdf");
+            for (let i = 0; i < pages.length; i++) {
+              if (i > 0) {
+                pdf.addPage(); // no extra page at the start
+              }
 
-            // Add remaining pages
-            for (let i = 1; i < pages.length; i++) {
               downloadBtn.textContent = `⏳ Processing page ${i + 1}/${
                 pages.length
               }...`;
-              worker.addPage();
+
               const canvas = await html2canvas(pages[i], {
                 scale: 2,
                 useCORS: true,
                 letterRendering: true,
                 logging: false,
-                windowWidth: 794,
-                windowHeight: 1123,
+                // No custom windowWidth/windowHeight → capture full element
               });
+
               const imgData = canvas.toDataURL("image/jpeg", 0.95);
-              worker.addImage(imgData, "JPEG", 0, 0, 210, 297);
+
+              // Keep aspect ratio and fit full A4 page
+              const imgProps = pdf.getImageProperties(imgData);
+              const pdfWidth = pdf.internal.pageSize.getWidth();
+              const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+
+              pdf.addImage(imgData, "JPEG", 0, 0, pdfWidth, pdfHeight);
             }
 
-            worker.save("COT201_Workshop_Practice_I_Lab_Manual.pdf");
+            pdf.save("COT201_Workshop_Practice_I_Lab_Manual.pdf");
 
             downloadBtn.textContent = "✅ PDF Downloaded!";
             setTimeout(() => {
