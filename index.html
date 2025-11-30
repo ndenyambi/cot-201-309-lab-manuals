@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>COT201 – Workshop Practice I (Computer) | Laboratory Manual</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Professional academic fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- html2pdf.js for PDF download -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+      integrity="sha512-YcsIPG0OgfqUeQ7d22J5Zk4M3tR5JxgvtzV5TtiXU2w5j6M0cfIHBpCB9P0i1f0J4l8sF5GXZp6ZQ5vXbOED1w=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+
+    <style>
+      :root {
+        --primary: #003f72;
+        --primary-light: #e0ecf6;
+        --accent: #c68c2b;
+        --muted-bg: #edf0f5;
+        --text-main: #222222;
+        --text-muted: #6b7280;
+        --border: #d1d5db;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 32px;
+        background: radial-gradient(circle at top left, #e5edf7, #cfd4e0);
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: var(--text-main);
+      }
+
+      .toolbar {
+        max-width: 210mm;
+        margin: 0 auto 16px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+      }
+
+      #download-btn {
+        border: none;
+        background: var(--primary);
+        color: #ffffff;
+        padding: 10px 20px;
+        border-radius: 999px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 10px 18px rgba(15, 23, 42, 0.28);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      #download-btn:hover {
+        background: #002c4f;
+      }
+
+      #manual {
+        max-width: 210mm;
+        margin: 0 auto;
+      }
+
+      /* A4 page styling */
+      body {
+        counter-reset: page;
+      }
+
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto 20px;
+        background: #ffffff;
+        box-shadow: 0 15px 30px rgba(15, 23, 42, 0.25);
+        padding: 24mm 22mm 20mm;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .page::after {
+        counter-increment: page;
+        content: "Page " counter(page);
+        position: absolute;
+        bottom: 10mm;
+        right: 22mm;
+        font-size: 0.75rem;
+        color: #9ca3af;
+      }
+
+      @media (max-width: 900px) {
+        body {
+          padding: 12px;
+        }
+
+        .page {
+          width: 100%;
+          min-height: auto;
+          padding: 24px 20px 32px;
+        }
+
+        .page::after {
+          right: 20px;
+          bottom: 16px;
+        }
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+          padding: 0;
+        }
+
+        .toolbar {
+          display: none;
+        }
+
+        .page {
+          box-shadow: none;
+          margin: 0 auto;
+          page-break-after: always;
+          width: 210mm;
+          min-height: 297mm;
+          padding: 20mm;
+        }
+      }
+
+      /* Shared page elements */
+
+      .page-header {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+      }
+
+      .university-name {
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .page-title {
+        font-family: "Merriweather", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin: 6px 0 4px;
+      }
+
+      .subtitle {
+        font-size: 0.95rem;
+        color: #374151;
+        margin: 2px 0 4px;
+      }
+
+      .sub-subtitle {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin: 0;
+      }
+
+      .section-title {
+        font-family: "Merriweather", serif;
+        font-size: 1.05rem;
+        margin: 18px 0 8px;
+        color: var(--primary);
+      }
+
+      .section-subtitle {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #374151;
+        margin: 14px 0 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      p {
+        font-size: 0.9rem;
+        line-height: 1.55;
+        margin: 0 0 8px;
+      }
+
+      ul,
+      ol {
+        margin: 6px 0 10px 18px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 18px;
+        font-size: 0.9rem;
+        margin-top: 10px;
+      }
+
+      .meta-label {
+        font-weight: 600;
+        color: #374151;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #f3f4f6;
+        font-size: 0.75rem;
+        color: #4b5563;
+        margin-right: 4px;
+      }
+
+      .muted-box {
+        background: var(--muted-bg);
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 0.83rem;
+        color: #374151;
+        margin-top: 8px;
+      }
+
+      .two-column {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 18px;
+      }
+
+      .card {
+        border-radius: 12px;
+        border: 1px solid #e5e7eb;
+        padding: 10px 12px;
+        background: #f9fafb;
+        font-size: 0.85rem;
+      }
+
+      .card-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 6px;
+      }
+
+      .tag {
+        font-size: 0.75rem;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #eef2ff;
+        color: #4338ca;
+      }
+
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        margin-top: 8px;
+      }
+
+      .table th,
+      .table td {
+        border: 1px solid #e5e7eb;
+        padding: 6px 8px;
+        vertical-align: top;
+      }
+
+      .table th {
+        background: #f3f4f6;
+        text-align: left;
+        font-weight: 600;
+        color: #374151;
+      }
+
+      .pill-week {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #ecfdf3;
+        color: #15803d;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .checklist {
+        list-style: none;
+        padding-left: 0;
+        margin-left: 0;
+      }
+
+      .checklist li {
+        position: relative;
+        padding-left: 20px;
+        margin-bottom: 4px;
+      }
+
+      .checklist li::before {
+        content: "▢";
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 0.8rem;
+        color: #4b5563;
+      }
+
+      .key-points {
+        list-style: square;
+      }
+
+      .highlight {
+        color: #1d4ed8;
+        font-weight: 600;
+      }
+
+      /* Cover page hero */
+
+      .hero-banner {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        margin-top: 18px;
+        margin-bottom: 10px;
+      }
+
+      .hero-image {
+        background-image: url("https://via.placeholder.com/1600x900.png?text=Computer+Laboratory+Background");
+        background-size: cover;
+        background-position: center;
+        height: 140px;
+        filter: grayscale(15%);
+      }
+
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.75),
+          rgba(0, 0, 0, 0.2)
+        );
+      }
+
+      .hero-text {
+        position: absolute;
+        inset: 0;
+        padding: 20px 24px;
+        color: #f9fafb;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .hero-title {
+        font-family: "Merriweather", serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin: 0 0 6px;
+      }
+
+      .hero-tagline {
+        font-size: 0.85rem;
+        max-width: 80%;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        font-size: 0.78rem;
+        opacity: 0.95;
+      }
+
+      /* Questionnaire & report pages */
+
+      .intro-text {
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+      }
+
+      .question-list {
+        margin-bottom: 8px;
+      }
+
+      .answer-lines {
+        margin-top: 10px;
+      }
+
+      .answer-line {
+        border-bottom: 1px solid #e5e7eb;
+        margin-bottom: 6px;
+        height: 14px;
+      }
+
+      .report-meta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 18px;
+        font-size: 0.86rem;
+        margin-bottom: 10px;
+      }
+
+      .report-meta-item span {
+        font-weight: 600;
+        color: #374151;
+      }
+
+      .report-block {
+        margin-top: 8px;
+      }
+
+      .report-block-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 4px;
+      }
+
+      .report-block-area {
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 6px 8px 6px;
+        min-height: 80px;
+      }
+
+      .report-block-area .answer-line {
+        margin-bottom: 4px;
+      }
+
+      .rubric-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .rubric-card {
+        border-radius: 12px;
+        border: 1px solid #e5e7eb;
+        padding: 10px 12px;
+        font-size: 0.85rem;
+        background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+      }
+
+      .rubric-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: #111827;
+      }
+
+      .notes-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 6px;
+      }
+
+      .notes-block-title {
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 4px;
+        color: #111827;
+      }
+
+      .notes-lines .answer-line {
+        margin-bottom: 5px;
+      }
+
+      .quote {
+        margin-top: 16px;
+        padding: 10px 14px;
+        border-left: 3px solid var(--accent);
+        background: #fffbeb;
+        font-size: 0.88rem;
+        font-style: italic;
+      }
+
+      .quote span {
+        display: block;
+        margin-top: 6px;
+        font-style: normal;
+        font-weight: 600;
+        color: #92400e;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="toolbar">
+      <button id="download-btn">Download PDF</button>
+    </div>
+
+    <main id="manual">
+      <!-- COVER PAGE -->
+      <section class="page">
+        <header class="page-header">
+          <div class="university-name">
+            College of Technology, University of Buea
+          </div>
+          <h1 class="page-title">COT201 — Workshop Practice I (Computer)</h1>
+          <p class="subtitle">Laboratory Manual · A4 Printable Version</p>
+          <p class="sub-subtitle">
+            A comprehensive hands-on workshop course in computer hardware,
+            software installation, and basic networking.
+          </p>
+        </header>
+
+        <div class="hero-banner">
+          <div class="hero-image"></div>
+          <div class="hero-overlay"></div>
+          <div class="hero-text">
+            <div>
+              <div class="badge">Computer Laboratory · Level 200</div>
+              <h2 class="hero-title">
+                Hands-on skills for real-world computer systems
+              </h2>
+              <p class="hero-tagline">
+                From identifying components to installing operating systems and
+                building basic networks, this manual guides you through each
+                practical step in a structured, safe, and professional way.
+              </p>
+            </div>
+            <div class="hero-meta">
+              <span>Old Library · University of Buea</span>
+              <span>Academic Year: 2025/2026</span>
+              <span>Semester: First Semester</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <div><span class="meta-label">Course Code:</span> COT201</div>
+          <div><span class="meta-label">Credits:</span> 3</div>
+          <div>
+            <span class="meta-label">Level:</span> 200 (Computer Science)
+          </div>
+          <div>
+            <span class="meta-label">Venue:</span> Old Library, University of
+            Buea
+          </div>
+          <div>
+            <span class="meta-label">Instructors:</span>
+            Mr&nbsp;NGATTA George Tarh / Dr&nbsp;MELINGUI MELONO Robert Landry /
+            Mr&nbsp;Nfor Nde Nyambi
+          </div>
+        </div>
+
+        <div class="muted-box" style="margin-top: 18px">
+          This A4-formatted laboratory manual is designed for printing and
+          professional use. Each week includes: a detailed lab description, a
+          dedicated questionnaire page, and a structured laboratory report page
+          to support reflection, assessment, and academic record-keeping.
+        </div>
+      </section>
+
+      <!-- COURSE OVERVIEW PAGE -->
+      <section class="page">
+        <header class="page-header">
+          <div class="university-name">
+            COT201 · Workshop Practice I (Computer)
+          </div>
+          <h1 class="page-title">Course Overview</h1>
+        </header>
+
+        <div class="two-column">
+          <div>
+            <p>
+              COT201 Workshop Practice I introduces students to the fundamental
+              hardware and software components that make up modern computer
+              systems. Through structured, hands-on laboratory sessions, you
+              will gain practical experience in:
+            </p>
+            <ul class="key-points">
+              <li>
+                Identifying and handling internal and external computer
+                components
+              </li>
+              <li>Assembling, configuring, and maintaining desktop systems</li>
+              <li>
+                Preparing bootable media and installing Windows operating
+                systems
+              </li>
+              <li>Configuring BIOS/UEFI and managing disk partitions</li>
+              <li>Using the Command Prompt and basic networking tools</li>
+            </ul>
+            <p>
+              Throughout the course, you will apply
+              <span class="highlight">safety protocols</span>,
+              <span class="highlight">systematic troubleshooting</span>, and
+              <span class="highlight">clear documentation</span>
+              to build solid professional practice.
+            </p>
+          </div>
+          <aside class="card">
+            <div class="card-title">Core Competency Domains</div>
+            <ul class="key-points" style="margin-top: 4px">
+              <li>Hardware Fundamentals</li>
+              <li>Operating System Installation</li>
+              <li>System Maintenance &amp; Security</li>
+              <li>Disk &amp; BIOS Configuration</li>
+              <li>Command-Line Skills</li>
+              <li>Basic Networking</li>
+            </ul>
+            <div class="card-title" style="margin-top: 10px">
+              Professional Practices
+            </div>
+            <ul class="key-points" style="margin-top: 4px">
+              <li>ESD and hardware safety</li>
+              <li>Documentation for every change</li>
+              <li>Structured lab evidence and self-checks</li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="section-title">Course Philosophy</div>
+        <p>
+          By the end of this course, you should be able to build, configure,
+          maintain, and troubleshoot personal computer systems—competencies that
+          are essential for any computer science professional. Each lab is
+          designed as a realistic scenario you might face in a technical support
+          role, an IT department, or a technology startup.
+        </p>
+      </section>
+
+      <!-- LEARNING OBJECTIVES PAGE -->
+      <section class="page">
+        <header class="page-header">
+          <div class="university-name">
+            COT201 · Workshop Practice I (Computer)
+          </div>
+          <h1 class="page-title">Learning Objectives &amp; Outcomes</h1>
+        </header>
+
+        <p>
+          Upon successful completion of COT201, students will be able to
+          demonstrate competency in the following areas:
+        </p>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Competency Area</th>
+              <th>Expected Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Component Identification</td>
+              <td>
+                Accurately identify major computer hardware components including
+                motherboards, processors, memory modules, storage devices, power
+                supplies, and peripheral interfaces.
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Operating System Installation</td>
+              <td>
+                Create bootable installation media, partition storage devices
+                appropriately, and perform clean installations of Windows
+                operating systems following best practices.
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>BIOS/UEFI Configuration</td>
+              <td>
+                Access and navigate BIOS/UEFI settings, configure boot order,
+                enable/disable hardware features, and understand basic system
+                firmware operations.
+              </td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Command-Line Proficiency</td>
+              <td>
+                Execute essential Command Prompt commands for system navigation,
+                file management, network diagnostics, and basic troubleshooting
+                tasks.
+              </td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Basic Networking Skills</td>
+              <td>
+                Configure wireless connections, crimp and test network cables to
+                industry standards, and establish direct PC-to-PC connections
+                for file sharing.
+              </td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Safety &amp; Maintenance</td>
+              <td>
+                Apply proper ESD precautions, follow power-down procedures,
+                maintain organized cable management, and document all system
+                modifications.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 14-WEEK SCHEDULE PAGE -->
+      <section class="page">
+        <header class="page-header">
+          <div class="university-name">
+            COT201 · Workshop Practice I (Computer)
+          </div>
+          <h1 class="page-title">14-Week Laboratory Schedule</h1>
+        </header>
+
+        <p>
+          The course is structured as a progressive journey from basic hardware
+          recognition to complete system configuration and networking. Each week
+          builds upon previous knowledge.
+        </p>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width: 12%">Week</th>
+              <th>Topic</th>
+              <th>Focus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>PC System Tour</td>
+              <td>Computer case, ports, peripherals</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Motherboard Anatomy</td>
+              <td>Socket types, RAM slots, PCIe, headers</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Processor Technology</td>
+              <td>CPU families and feature comparison</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Memory Modules</td>
+              <td>RAM vs ROM, safe DIMM installation</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>I/O Devices</td>
+              <td>Input/output hardware and drivers</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Bootable Media</td>
+              <td>Create USB installer, begin Windows setup</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>OS Installation</td>
+              <td>Disk partitioning, complete Windows install</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>System Maintenance</td>
+              <td>OS security and maintenance basics</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td>Software &amp; Specs</td>
+              <td>Application installation, reading system info</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td>Productivity Tools</td>
+              <td>MS Word and Paint fundamentals</td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>Partition Management</td>
+              <td>Create, delete, and merge disk partitions</td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>BIOS Configuration</td>
+              <td>Access BIOS, prepare boot media</td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>Command Prompt</td>
+              <td>Essential CLI commands and navigation</td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>Networking Basics</td>
+              <td>Wireless setup, cable crimping, PC linking</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="muted-box">
+          At the end of each week, complete the
+          <strong>Week Questionnaire</strong> and the
+          <strong>Week Laboratory Report</strong> pages included in this manual.
+          These pages form part of your continuous assessment and will be
+          checked and signed by the teaching assistant (TA).
+        </div>
+      </section>
+
+      <!-- WEEK 1 PAGE -->
+      <section class="page week-page" data-week="1">
+        <header class="page-header">
+          <div class="university-name">Weeks 1–4 · Hardware Fundamentals</div>
+          <h1 class="page-title">Week 1 — General PC System Tour</h1>
+          <p class="subtitle">
+            External case layout, ports, peripherals, and internal overview.
+          </p>
+        </header>
+
+        <span class="pill-week">Week 1 · Hardware Fundamentals</span>
+
+        <div class="two-column" style="margin-top: 12px">
+          <div>
+            <div class="section-subtitle">Learning Goals</div>
+            <ul class="key-points">
+              <li>
+                Identify external computer case components and form factors
+              </li>
+              <li>Recognise common ports (USB, HDMI, audio, Ethernet)</li>
+              <li>Distinguish between input and output peripherals</li>
+              <li>Understand the high-level internal layout of a desktop PC</li>
+            </ul>
+
+            <div class="section-subtitle">Resources &amp; Tools</div>
+            <ul class="key-points">
+              <li>Desktop PC case, keyboard, mouse, monitor</li>
+              <li>Port identification chart</li>
+              <li>ESD wrist strap</li>
+            </ul>
+
+            <div class="section-subtitle">Procedure Checklist</div>
+            <ul class="checklist">
+              <li>Put on and correctly ground the ESD wrist strap.</li>
+              <li>
+                Identify power button, reset button, LEDs and case form factor.
+              </li>
+              <li>
+                Locate and label all rear-panel ports (USB, video, audio,
+                Ethernet).
+              </li>
+              <li>
+                Identify front-panel connections (USB, audio, card readers).
+              </li>
+              <li>
+                Connect keyboard, mouse, and monitor to appropriate ports.
+              </li>
+              <li>
+                After powering down and unplugging, remove side panel carefully.
+              </li>
+              <li>Observe the internal layout without touching components.</li>
+              <li>Document findings with labelled sketches or photos.</li>
+            </ul>
+          </div>
+          <aside class="card">
+            <div class="card-title">Evidence Required</div>
+            <ul class="key-points" style="margin-top: 4px">
+              <li>Photo or sketch of labelled rear-panel ports</li>
+              <li>
+                Sketch of internal case layout (motherboard, PSU, drives, fans)
+              </li>
+            </ul>
+
+            <div class="card-title" style="margin-top: 10px">Self-Check</div>
+            <ul class="key-points">
+              <li>Can you distinguish USB 2.0 vs USB 3.x ports?</li>
+              <li>Can you list three input and three output devices?</li>
+              <li>Can you explain why ESD precautions are essential?</li>
+            </ul>
+
+            <div class="card-title" style="margin-top: 10px">TA Sign-Off</div>
+            <p>TA Name: ____________________________</p>
+            <p>Date: _________________________________</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- WEEK 2 PAGE -->
+      <section class="page week-page" data-week="2">
+        <header class="page-header">
+          <div class="university-name">Weeks 1–4 · Hardware Fundamentals</div>
+          <h1 class="page-title">Week 2 — Motherboard Anatomy</h1>
+          <p class="subtitle">
+            CPU socket types, RAM slots, expansion buses, and essential
+            motherboard headers.
+          </p>
+        </header>
+
+        <span class="pill-week">Week 2 · Hardware Fundamentals</span>
+
+        <div class="two-column" style="margin-top: 12px">
+          <div>
+            <div class="section-subtitle">Learning Goals</div>
+            <ul class="key-points">
+              <li>Identify CPU socket types (LGA, PGA, BGA)</li>
+              <li>Locate RAM slots and understand DIMM configurations</li>
+              <li>Recognise PCIe expansion slots and their purpose</li>
+              <li>Identify motherboard power, SATA, and front-panel headers</li>
+            </ul>
+
+            <div class="section-subtitle">Resources &amp; Tools</div>
+            <ul class="key-points">
+              <li>ATX motherboard (removed from case)</li>
+              <li>Motherboard manual or manufacturer datasheet</li>
+              <li>Magnifying glass (optional)</li>
+            </ul>
+
+            <div class="section-subtitle">Procedure Checklist</div>
+            <ul class="checklist">
+              <li>
+                Ground yourself with an ESD strap before handling the board.
+              </li>
+              <li>
+                Locate and identify the CPU socket; record the socket type.
+              </li>
+              <li>
+                Count RAM slots and identify the DDR generation (DDR3/4/5).
+              </li>
+              <li>
+                Identify PCIe x16, x4, and x1 slots and typical devices for
+                each.
+              </li>
+              <li>Locate SATA ports and count available connections.</li>
+              <li>Find 24-pin ATX power and 8-pin CPU power connectors.</li>
+              <li>
+                Identify front-panel headers (power, reset, LEDs, USB, audio).
+              </li>
+              <li>Locate the CMOS battery and note its position.</li>
+              <li>Mark each component on a printed diagram or neat sketch.</li>
+            </ul>
+          </div>
+          <aside class="card">
+            <div class="card-title">Evidence Required</div>
+            <ul class="key-points">
+              <li>Completed motherboard diagram with labels</li>
+              <li>Socket type and chipset noted</li>
+            </ul>
+
+            <div class="card-title" style="margin-top: 10px">Self-Check</div>
+            <ul class="key-points">
+              <li>Can you explain the difference between PCIe x16 and x1?</li>
+              <li>
+                Can you point to the front-panel header without checking the
+                manual?
+              </li>
+              <li>Can you safely remove and reinstall the CMOS battery?</li>
+            </ul>
+
+            <div class="card-title" style="margin-top: 10px">TA Sign-Off</div>
+            <p>TA Name: ____________________________</p>
+            <p>Date: _________________________________</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- WEEK 3 PAGE -->
+      <section class="page week-page" data-week="3">
+        <header class="page-header">
+          <div class="university-name">Weeks 1–4 · Hardware Fundamentals</div>
+          <h1 class="page-title">Week 3 — CPU Families &amp; Features</h1>
+          <p class="subtitle">
+            Comparing Intel and AMD processors by cores, threads, clocks, and
+            generations.
+          </p>
+        </header>
+
+        <span class="pill-week">Week 3 · Hardware Fundamentals</span>
+
+        <div class="two-column" style="margin-top: 12px">
+          <div>
+            <div class="section-subtitle">Learning Goals</div>
+            <ul class="key-points">
+              <li>
+                Distinguish between Intel and AMD desktop processor families
+              </li>
+              <li>
+                Interpret CPU specifications: cores, threads, base/boost clock
+              </li>
+              <li>Identify processor generations using model numbers</li>
+              <li>Compare TDP and integrated graphics features</li>
+            </ul>
+
+            <div class="section-subtitle">Resources &amp; Tools</div>
+            <ul class="key-points">
+              <li>Sample CPU packages (Intel Core, AMD Ryzen)</li>
+              <li>Manufacturer specification sheets or official websites</li>
+              <li>CPU comparison chart template</li>
+            </ul>
+
+            <div class="section-subtitle">Procedure Checklist</div>
+            <ul class="checklist">
+              <li>Examine physical CPU samples and note pin or pad layout.</li>
+              <li>Research current Intel Core lineup (i3, i5, i7, i9).</li>
+              <li>Research current AMD Ryzen lineup (3, 5, 7, 9).</li>
+              <li>
+                Record cores, threads, and clock speeds for at least six models.
+              </li>
+              <li>
+                Determine generation (e.g. 13th Gen Intel, Ryzen 7000 series).
+              </li>
+              <li>
+                Compare TDP values and presence/absence of integrated graphics.
+              </li>
+              <li>
+                Summarise which CPUs are better suited for entry-level labs and
+                why.
+              </li>
+            </ul>
+          </div>
+          <aside class="card">
+            <div class="card-title">Evidence Required</div>
+            <ul class="key-points">
+              <li>Completed comparison chart for ≥ 6 CPUs</li>
+              <li>Short paragraph comparing two CPUs of your choice</li>
+            </ul>
+
+            <div class="card-title" style="margin-top: 10px">Self-Check</div>
+            <ul class="key-points">
+              <li>Can you define “core” vs “thread” clearly?</li>
+              <li>Can you justify a CPU choice for a student lab PC?</li>
+            </ul>
+
+            <div class="card-title" style="margin-top: 10px">TA Sign-Off</div>
+            <p>TA Name: ____________________________</p>
+            <p>Date: _________________________________</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- WEEK 4 PAGE -->
+      <section class="page week-page" data-week="4">
+        <header class="page-header">
+          <div class="university-name">Weeks 1–4 · Hardware Fundamentals</div>
+          <h1 class="page-title">Week 4 — Memory Modules (RAM vs ROM)</h1>
+          <p class="subtitle">
+            Installing and verifying DIMMs safely; understanding RAM
+            characteristics and configurations.
+          </p>
+        </header>
+
+        <span class="pill-week">Week 4 · Hardware Fundamentals</span>
+
+        <div class="two-column" style="margin-top: 12px">
+          <div>
+            <div class="section-subtitle">Learning Goals</div>
+            <ul class="key-points">
+              <li>
+                Differentiate between RAM (volatile) and ROM (non-volatile)
+              </li>
+              <li>
+                Identify DDR3, DDR4, and DDR5 DIMM modules by notch position
+              </li>
+              <li>Install RAM modules safely and correctly</li>
+              <li>Verify installed memory in BIOS/UEFI</li>
+            </ul>
+
+            <div class="section-subtitle">Resources &amp; Tools</div>
+            <ul class="key-points">
+              <li>Assorted RAM modules (DDR3/4/5)</li>
+              <li>Motherboard with RAM slots</li>
+              <li>ESD strap and motherboard manual</li>
+            </ul>
+
+            <div class="section-subtitle">Procedure Checklist</div>
+            <ul class="checklist">
+              <li>Ground yourself before handling modules.</li>
+              <li>
+                Observe notch position and compare across DDR generations.
+              </li>
+              <li>
+                Inspect motherboard manual for recommended slot population.
+              </li>
+              <li>
+                Open slot clips; align module carefully with the slot key.
+              </li>
+              <li>Apply even pressure until clips lock automatically.</li>
+              <li>Power on the system and enter BIOS/UEFI.</li>
+              <li>Verify total RAM capacity and speed reported.</li>
+              <li>Record the configuration in your notes.</li>
+            </ul>
+          </div>
+          <aside class="card">
+            <div class="card-title">Evidence Required</div>
+            <ul class="key-points">
+              <li>Photo of correctly installed RAM module</li>
+              <li>Screenshot or note of detected RAM in BIOS</li>
+            </ul>
+
+            <div class="card-title" style="margin-top: 10px">Self-Check</div>
+            <ul class="key-points">
+              <li>Can you explain RAM vs ROM with one clear example each?</li>
+              <li>Can you detect when a module is not fully seated?</li>
+            </ul>
+
+            <div class="card-title" style="margin-top: 10px">TA Sign-Off</div>
+            <p>TA Name: ____________________________</p>
+            <p>Date: _________________________________</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- WEEK 5 PAGE -->
+      <section class="page week-page" data-week="5">
+        <header class="page-header">
+          <div class="university-name">
+            Weeks 5–7 · Operating System Preparation
+          </div>
+          <h1 class="page-title">
+            Week 5 — Input/Output Devices &amp; Drivers
+          </h1>
+          <p class="subtitle">
+            Classifying peripherals and managing device drivers in Windows.
+          </p>
+        </header>
+
+        <span class="pill-week">Week 5 · OS Preparation</span>
+
+        <div class="two-column" style="margin-top: 12px">
+          <div>
+            <div class="section-subtitle">Learning Goals</div>
+            <ul class="key-points">
+              <li>Classify common devices as input, output or input/output</li>
+              <li>Understand the role of device drivers</li>
+              <li>Use Device Manager to inspect and update drivers</li>
+              <li>Troubleshoot basic driver conflicts</li>
+            </ul>
+
+            <div class="section-subtitle">Resources &amp; Tools</div>
+            <ul class="key-points">
+              <li>Windows PC with internet access</li>
+              <li>USB peripherals (printer, webcam, etc.)</li>
+              <li>Device Manager access (administrator)</li>
+            </ul>
+
+            <div class="section-subtitle">Procedure Checklist</div>
+            <ul class="checklist">
+              <li>
+                Open Device Manager and review installed hardware categories.
+              </li>
+              <li>Connect a new USB device and observe driver installation.</li>
+              <li>Inspect driver details and version information.</li>
+              <li>Practice updating a driver from Windows Update.</li>
+              <li>
+                Identify any devices with warning icons and research solutions.
+              </li>
+            </ul>
+          </div>
+          <aside class="card">
+            <div class="card-title">Evidence Required</div>
+            <ul class="key-points">
+              <li>Screenshot of Device Manager highlighting one device</li>
+              <li>Short note describing one driver update you performed</li>
+            </ul>
+
+            <div class="card-title" style="margin-top: 10px">Self-Check</div>
+            <ul class="key-points">
+              <li>Can you explain why drivers must match hardware and OS?</li>
+              <li>Can you recognise the symbol for a driver problem?</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- WEEK 6 PAGE -->
+      <section class="page week-page" data-week="6">
+        <header class="page-header">
+          <div class="university-name">
+            Weeks 5–7 · Operating System Preparation
+          </div>
+          <h1 class="page-title">
+            Week 6 — Bootable USB Creation &amp; Windows Install (Part 1)
+          </h1>
+          <p class="subtitle">
+            Creating Windows installation media and booting from USB.
+          </p>
+        </header>
+
+        <span class="pill-week">Week 6 · OS Preparation</span>
+
+        <div class="two-column" style="margin-top: 12px">
+          <div>
+            <div class="section-subtitle">Learning Goals</div>
+            <ul class="key-points">
+              <li>Create a bootable Windows installation USB drive</li>
+              <li>Configure BIOS/UEFI boot order to prioritise USB</li>
+              <li>Navigate the initial Windows Setup screens</li>
+            </ul>
+
+            <div class="section-subtitle">Key Steps</div>
+            <ul class="checklist">
+              <li>Download and run Microsoft Media Creation Tool.</li>
+              <li>
+                Select language, edition, architecture; choose USB as target.
+              </li>
+              <li>Safely eject the completed bootable USB.</li>
+              <li>Enter BIOS/UEFI on target PC and change boot priority.</li>
+              <li>Boot from USB and capture the first Windows Setup screen.</li>
+            </ul>
+          </div>
+          <aside class="card">
+            <div class="card-title">Evidence Required</div>
+            <ul class="key-points">
+              <li>Photo of Media Creation Tool during USB creation</li>
+              <li>
+                Photo or screenshot of initial Windows Setup welcome screen
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- WEEK 7 PAGE -->
+      <section class="page week-page" data-week="7">
+        <header class="page-header">
+          <div class="university-name">
+            Weeks 5–7 · Operating System Preparation
+          </div>
+          <h1 class="page-title">
+            Week 7 — Disk Partitioning &amp; Windows Install (Part 2)
+          </h1>
+          <p class="subtitle">
+            Partitioning disks during installation and completing Windows setup.
+          </p>
+        </header>
+
+        <span class="pill-week">Week 7 · OS Installation</span>
+
+        <div class="two-column" style="margin-top: 12px">
+          <div>
+            <div class="section-subtitle">Learning Goals</div>
+            <ul class="key-points">
+              <li>Understand disk partitions and system-reserved areas</li>
+              <li>Create, delete, and format partitions</li>
+              <li>Complete Windows installation and initial configuration</li>
+            </ul>
+
+            <div class="section-subtitle">Key Steps</div>
+            <ul class="checklist">
+              <li>
+                At “Where do you want to install Windows?”, examine existing
+                partitions.
+              </li>
+              <li>
+                For a clean install, delete old partitions on the target disk
+                (with approval).
+              </li>
+              <li>
+                Create a new primary partition and let Windows create system
+                partitions.
+              </li>
+              <li>Format the primary partition and continue installation.</li>
+              <li>
+                Complete account creation, region, keyboard and privacy
+                settings.
+              </li>
+            </ul>
+          </div>
+          <aside class="card">
+            <div class="card-title">Evidence Required</div>
+            <ul class="key-points">
+              <li>Screenshot of partition layout during setup</li>
+              <li>Screenshot of completed Windows desktop</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- WEEK 8 PAGE -->
+      <section class="page week-page" data-week="8">
+        <header class="page-header">
+          <div class="university-name">Weeks 8–10 · System Configuration</div>
+          <h1 class="page-title">
+            Week 8 — OS Maintenance &amp; Security Basics
+          </h1>
+          <p class="subtitle">
+            Windows Update, Windows Defender, disk cleanup, and restore points.
+          </p>
+        </header>
+
+        <span class="pill-week">Week 8 · System Configuration</span>
+
+        <div class="two-column" style="margin-top: 12px">
+          <div>
+            <div class="section-subtitle">Learning Goals</div>
+            <ul class="key-points">
+              <li>Configure and run Windows Update</li>
+              <li>Verify Windows Defender antivirus configuration</li>
+              <li>Perform disk cleanup to free storage space</li>
+              <li>Create a system restore point</li>
+            </ul>
+
+            <div class="section-subtitle">Key Steps</div>
+            <ul class="checklist">
+              <li>
+                Open Settings → Windows Update; check for and install updates.
+              </li>
+              <li>Open Windows Security; confirm Defender is active.</li>
+              <li>Run a Quick Scan and review results.</li>
+              <li>
+                Use Disk Cleanup to remove temporary files and system files.
+              </li>
+              <li>Create and document a system restore point.</li>
+            </ul>
+          </div>
+          <aside class="card">
+            <div class="card-title">Evidence Required</div>
+            <ul class="key-points">
+              <li>Screenshot of Windows Update status</li>
+              <li>Screenshot showing restore point creation confirmation</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- WEEK 9 PAGE -->
+      <section class="page week-page" data-week="9">
+        <header class="page-header">
+          <div class="university-name">Weeks 8–10 · System Configuration</div>
+          <h1 class="page-title">
+            Week 9 — Software Installation &amp; Reading PC Specifications
+          </h1>
+          <p class="subtitle">
+            Installing applications safely and documenting full system
+            specifications.
+          </p>
+        </header>
+
+        <span class="pill-week">Week 9 · System Configuration</span>
+
+        <div class="two-column" style="margin-top: 12px">
+          <div>
+            <div class="section-subtitle">Learning Goals</div>
+            <ul class="key-points">
+              <li>Install software from trusted, official sources</li>
+              <li>
+                Use System Information (msinfo32) to view hardware details
+              </li>
+              <li>Identify CPU, RAM, storage, GPU and BIOS information</li>
+            </ul>
+
+            <div class="section-subtitle">Key Steps</div>
+            <ul class="checklist">
+              <li>Download one application from its official website.</li>
+              <li>Perform a custom installation and avoid bundled extras.</li>
+              <li>Open System Information and record key system fields.</li>
+              <li>
+                Use Device Manager or Disk Management to inspect storage
+                devices.
+              </li>
+              <li>
+                Summarise the PC’s capabilities in a short specification sheet.
+              </li>
+            </ul>
+          </div>
+          <aside class="card">
+            <div class="card-title">Evidence Required</div>
+            <ul class="key-points">
+              <li>Installed application list (short note or screenshot)</li>
+              <li>System specification summary document</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- WEEK 10 PAGE -->
+      <section class="page week-page" data-week="10">
+        <header class="page-header">
+          <div class="university-name">Weeks 8–10 · System Configuration</div>
+          <h1 class="page-title">Week 10 — MS Word &amp; Paint Basics</h1>
+          <p class="subtitle">
+            Producing formatted documents and simple annotated images.
+          </p>
+        </header>
+
+        <span class="pill-week">Week 10 · Productivity Tools</span>
+
+        <div class="two-column" style="margin-top: 12px">
+          <div>
+            <div class="section-subtitle">Learning Goals</div>
+            <ul class="key-points">
+              <li>
+                Create and format professional documents in Microsoft Word
+              </li>
+              <li>Insert tables, lists, and export to PDF</li>
+              <li>Use Paint to crop images and add simple annotations</li>
+            </ul>
+
+            <div class="section-subtitle">Key Steps</div>
+            <ul class="checklist">
+              <li>Create a new Word document for a short lab report.</li>
+              <li>Apply Heading styles, bullet and numbered lists.</li>
+              <li>Insert a table summarising hardware components.</li>
+              <li>Export the document as a PDF file.</li>
+              <li>
+                Use Paint to crop and annotate a screenshot with arrows and
+                text.
+              </li>
+            </ul>
+          </div>
+          <aside class="card">
+            <div class="card-title">Evidence Required</div>
+            <ul class="key-points">
+              <li>PDF version of a formatted Word document</li>
+              <li>Annotated image saved from Paint</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- WEEK 11 PAGE -->
+      <section class="page week-page" data-week="11">
+        <header class="page-header">
+          <div class="university-name">
+            Weeks 11–14 · Advanced Configuration
+          </div>
+          <h1 class="page-title">Week 11 — Partition Management</h1>
+          <p class="subtitle">
+            Creating, shrinking, extending, and deleting partitions in Disk
+            Management.
+          </p>
+        </header>
+
+        <span class="pill-week">Week 11 · Advanced Configuration</span>
+
+        <div class="two-column" style="margin-top: 12px">
+          <div>
+            <div class="section-subtitle">Learning Goals</div>
+            <ul class="key-points">
+              <li>Read and interpret disk layouts in Disk Management</li>
+              <li>Create new volumes from unallocated space</li>
+              <li>Shrink and extend existing volumes appropriately</li>
+            </ul>
+
+            <div class="section-subtitle">Key Steps</div>
+            <ul class="checklist">
+              <li>Open Disk Management and document existing partitions.</li>
+              <li>Create a new simple volume on unallocated space.</li>
+              <li>Shrink an existing volume to free unallocated space.</li>
+              <li>Extend a neighbouring volume into freed space.</li>
+              <li>
+                Avoid modifying system or recovery partitions without
+                permission.
+              </li>
+            </ul>
+          </div>
+          <aside class="card">
+            <div class="card-title">Evidence Required</div>
+            <ul class="key-points">
+              <li>Before and after screenshots of Disk Management</li>
+              <li>Short explanation of one safe partitioning scenario</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- WEEK 12 PAGE -->
+      <section class="page week-page" data-week="12">
+        <header class="page-header">
+          <div class="university-name">
+            Weeks 11–14 · Advanced Configuration
+          </div>
+          <h1 class="page-title">
+            Week 12 — BIOS Access &amp; Boot Media Preparation
+          </h1>
+          <p class="subtitle">
+            Accessing BIOS/UEFI firmware and configuring basic boot options.
+          </p>
+        </header>
+
+        <span class="pill-week">Week 12 · Advanced Configuration</span>
+
+        <div class="two-column" style="margin-top: 12px">
+          <div>
+            <div class="section-subtitle">Learning Goals</div>
+            <ul class="key-points">
+              <li>Access BIOS/UEFI interface on different PCs</li>
+              <li>Locate system information and boot menus</li>
+              <li>Change boot order safely</li>
+            </ul>
+
+            <div class="section-subtitle">Key Steps</div>
+            <ul class="checklist">
+              <li>
+                Restart PC and identify BIOS access key (Delete, F2, F10, etc.).
+              </li>
+              <li>
+                Narrow down the main information and boot configuration pages.
+              </li>
+              <li>Temporarily move USB device to first boot position.</li>
+              <li>Save changes, test boot, then restore original order.</li>
+            </ul>
+          </div>
+          <aside class="card">
+            <div class="card-title">Evidence Required</div>
+            <ul class="key-points">
+              <li>Photo of BIOS main screen (with version and date)</li>
+              <li>Photo of boot order configuration</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- WEEK 13 PAGE -->
+      <section class="page week-page" data-week="13">
+        <header class="page-header">
+          <div class="university-name">
+            Weeks 11–14 · Advanced Configuration
+          </div>
+          <h1 class="page-title">Week 13 — Command Prompt Essentials</h1>
+          <p class="subtitle">
+            Navigating the file system and running diagnostic commands in cmd.
+          </p>
+        </header>
+
+        <span class="pill-week">Week 13 · Command Line</span>
+
+        <div class="two-column" style="margin-top: 12px">
+          <div>
+            <div class="section-subtitle">Learning Goals</div>
+            <ul class="key-points">
+              <li>Open Command Prompt with normal and admin privileges</li>
+              <li>Navigate directories and manage files via CLI</li>
+              <li>Run network and system information commands</li>
+            </ul>
+
+            <div class="section-subtitle">Key Steps</div>
+            <ul class="checklist">
+              <li>
+                Use <code>cd</code> and <code>dir</code> to move through
+                folders.
+              </li>
+              <li>Create, view, copy, and delete simple text files.</li>
+              <li>
+                Run <code>ipconfig</code>, <code>ping</code>, and
+                <code>systeminfo</code>.
+              </li>
+              <li>Record a short history of commands you used.</li>
+            </ul>
+          </div>
+          <aside class="card">
+            <div class="card-title">Evidence Required</div>
+            <ul class="key-points">
+              <li>Screenshots showing successful commands</li>
+              <li>
+                Written explanation of one troubleshooting scenario using cmd
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- WEEK 14 PAGE -->
+      <section class="page week-page" data-week="14">
+        <header class="page-header">
+          <div class="university-name">
+            Weeks 11–14 · Advanced Configuration
+          </div>
+          <h1 class="page-title">Week 14 — Networking Basics</h1>
+          <p class="subtitle">
+            Wi-Fi configuration, Ethernet cable crimping, and PC-to-PC
+            connection.
+          </p>
+        </header>
+
+        <span class="pill-week">Week 14 · Networking</span>
+
+        <div class="two-column" style="margin-top: 12px">
+          <div>
+            <div class="section-subtitle">Learning Goals</div>
+            <ul class="key-points">
+              <li>Configure Wi-Fi and Bluetooth connections</li>
+              <li>Crimp CAT5e/CAT6 cables using the T-568B standard</li>
+              <li>Test cable continuity using a cable tester</li>
+              <li>Configure static IPs for a direct PC-to-PC link</li>
+            </ul>
+
+            <div class="section-subtitle">Key Steps</div>
+            <ul class="checklist">
+              <li>
+                Connect to a Wi-Fi access point and verify internet access.
+              </li>
+              <li>Strip cable jacket and arrange pairs in T-568B order.</li>
+              <li>Crimp RJ-45 connectors and test with a cable tester.</li>
+              <li>
+                Assign static IP addresses and <code>ping</code> between PCs.
+              </li>
+              <li>Transfer a test file using file sharing.</li>
+            </ul>
+          </div>
+          <aside class="card">
+            <div class="card-title">Evidence Required</div>
+            <ul class="key-points">
+              <li>Photo of correctly crimped cable</li>
+              <li>Photo of cable tester indicating success</li>
+              <li>Screenshot of successful ping between PCs</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- LAB RUBRIC & SAFETY PAGE -->
+      <section class="page">
+        <header class="page-header">
+          <div class="university-name">COT201 · Assessment &amp; Safety</div>
+          <h1 class="page-title">
+            Laboratory Assessment Rubric &amp; Safety Guidelines
+          </h1>
+        </header>
+
+        <div class="section-subtitle">Weekly Lab Assessment Rubric</div>
+        <p>
+          Each laboratory session is marked out of
+          <strong>10 points</strong> using the criteria below. A passing score
+          is <strong>7/10 (70%)</strong>. Your final lab grade is the average of
+          all 14 weekly lab scores.
+        </p>
+
+        <div class="rubric-grid" style="margin-top: 8px">
+          <div class="rubric-card">
+            <div class="rubric-title">Preparedness (0–2 pts)</div>
+            <p>
+              0 — Unprepared, missing manual or materials.<br />
+              1 — Mostly prepared, minor gaps.<br />
+              2 — Fully prepared, on time and organised.
+            </p>
+          </div>
+          <div class="rubric-card">
+            <div class="rubric-title">Procedure Adherence (0–2 pts)</div>
+            <p>
+              0 — Skips steps or works in incorrect order.<br />
+              1 — Follows most steps correctly.<br />
+              2 — Precise adherence to the written procedure.
+            </p>
+          </div>
+          <div class="rubric-card">
+            <div class="rubric-title">Technical Accuracy (0–2 pts)</div>
+            <p>
+              0 — Multiple errors or incorrect results.<br />
+              1 — Minor errors; mostly correct.<br />
+              2 — Accurate results and correct execution.
+            </p>
+          </div>
+          <div class="rubric-card">
+            <div class="rubric-title">Documentation (0–2 pts)</div>
+            <p>
+              0 — Incomplete or missing notes and evidence.<br />
+              1 — Adequate documentation.<br />
+              2 — Thorough, clear notes and required evidence.
+            </p>
+          </div>
+          <div class="rubric-card">
+            <div class="rubric-title">
+              Safety &amp; Best Practices (0–2 pts)
+            </div>
+            <p>
+              0 — Unsafe practices observed.<br />
+              1 — Generally safe but needs reminders.<br />
+              2 — Exemplary safety and neat workspace.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-subtitle" style="margin-top: 16px">
+          Laboratory Safety &amp; Best Practices
+        </div>
+        <ul class="key-points">
+          <li>
+            <strong>Power down before opening:</strong> Always shut down and
+            unplug the PC before opening the case.
+          </li>
+          <li>
+            <strong>ESD protection:</strong> Use an ESD strap or frequently
+            touch a grounded metal object.
+          </li>
+          <li>
+            <strong>Never open PSUs:</strong> Power supply units contain
+            dangerous capacitors; do not open them.
+          </li>
+          <li>
+            <strong>Organised cable management:</strong> Keep cables neat to
+            maintain airflow and reduce hazards.
+          </li>
+          <li>
+            <strong>Handle components by edges:</strong> Avoid touching pins,
+            contacts, or chips directly.
+          </li>
+          <li>
+            <strong>Document every change:</strong> Record all hardware and
+            software modifications with dates.
+          </li>
+        </ul>
+
+        <p style="margin-top: 10px; font-size: 0.85rem">
+          <strong>Emergency Procedures:</strong> In case of electrical shock,
+          fire, or component damage, immediately power off equipment at the wall
+          outlet or circuit breaker. Do not touch energised equipment. Inform
+          your instructor at once.
+        </p>
+      </section>
+
+      <!-- LAB NOTES & GENERAL DOCUMENTATION PAGE -->
+      <section class="page">
+        <header class="page-header">
+          <div class="university-name">COT201 · Laboratory Notes</div>
+          <h1 class="page-title">
+            General Laboratory Notes &amp; Documentation
+          </h1>
+        </header>
+
+        <p>
+          Use the sections below to capture key observations, troubleshooting
+          steps, and additional insights that cut across multiple weeks. These
+          notes are helpful when revising for practical exams or writing formal
+          reports.
+        </p>
+
+        <div class="notes-grid">
+          <div>
+            <div class="notes-block-title">Cross-Week Observations</div>
+            <div class="notes-lines">
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+            </div>
+          </div>
+          <div>
+            <div class="notes-block-title">Troubleshooting Patterns</div>
+            <div class="notes-lines">
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+            </div>
+          </div>
+          <div>
+            <div class="notes-block-title">
+              Questions to Ask Your Instructor
+            </div>
+            <div class="notes-lines">
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote">
+          “The best way to learn computer hardware is through hands-on practice.
+          Every component you install, every system you configure, and every
+          problem you solve builds irreplaceable practical knowledge.”
+          <span>— COT201 Laboratory Manual</span>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // ---------- Week Questionnaire & Report Generation ----------
+
+      const weeks = [
+        { number: 1, title: "General PC System Tour" },
+        { number: 2, title: "Motherboard Anatomy" },
+        { number: 3, title: "CPU Families & Features" },
+        { number: 4, title: "Memory Modules (RAM vs ROM)" },
+        { number: 5, title: "Input/Output Devices & Drivers" },
+        {
+          number: 6,
+          title: "Bootable USB Creation & Windows Install (Part 1)",
+        },
+        { number: 7, title: "Disk Partitioning & Windows Install (Part 2)" },
+        { number: 8, title: "OS Maintenance & Security Basics" },
+        {
+          number: 9,
+          title: "Software Installation & Reading PC Specifications",
+        },
+        { number: 10, title: "MS Word & Paint Basics" },
+        { number: 11, title: "Partition Management" },
+        { number: 12, title: "BIOS Access & Boot Media Preparation" },
+        { number: 13, title: "Command Prompt Essentials" },
+        { number: 14, title: "Networking Basics" },
+      ];
+
+      function createAnswerLines(count) {
+        let html = "";
+        for (let i = 0; i < count; i++) {
+          html += '<div class="answer-line"></div>';
+        }
+        return html;
+      }
+
+      function createQuestionnairePage(week) {
+        const page = document.createElement("section");
+        page.className = "page questionnaire-page";
+        page.innerHTML = `
+        <header class="page-header">
+          <div class="university-name">COT201 · Week ${
+            week.number
+          } Questionnaire</div>
+          <h1 class="page-title">Week ${
+            week.number
+          } — Reflection &amp; Questionnaire</h1>
+          <p class="subtitle">${week.title}</p>
+        </header>
+        <p class="intro-text">
+          Answer the questions below carefully. Use complete sentences, correct technical terms, and
+          specific examples from this week's laboratory activities.
+        </p>
+        <ol class="question-list">
+          <li>In your own words, summarise the main concepts you studied in Week ${
+            week.number
+          }.</li>
+          <li>Describe one hands-on task you completed. What were the key steps and why were they important?</li>
+          <li>Identify two challenges or mistakes you encountered. How did you resolve them, or how will you avoid them in future?</li>
+          <li>Explain one safety rule that was especially important for this week's practical work.</li>
+          <li>How does this week's topic relate to real-world computer systems used at the University of Buea or in industry?</li>
+        </ol>
+        <div class="answer-lines">
+          ${createAnswerLines(18)}
+        </div>
+      `;
+        return page;
+      }
+
+      function createReportPage(week) {
+        const page = document.createElement("section");
+        page.className = "page report-page";
+        page.innerHTML = `
+        <header class="page-header">
+          <div class="university-name">COT201 · Week ${
+            week.number
+          } Laboratory Report</div>
+          <h1 class="page-title">Week ${week.number} — Laboratory Report</h1>
+          <p class="subtitle">${week.title}</p>
+        </header>
+
+        <div class="report-meta">
+          <div class="report-meta-item"><span>Student Name:</span> ________________________________</div>
+          <div class="report-meta-item"><span>Matricule:</span> ________________________________</div>
+          <div class="report-meta-item"><span>Lab Group:</span> ________________________________</div>
+          <div class="report-meta-item"><span>Date:</span> ________________________________</div>
+        </div>
+
+        <div class="report-block">
+          <div class="report-block-label">1. Objectives</div>
+          <div class="report-block-area">
+            ${createAnswerLines(4)}
+          </div>
+        </div>
+
+        <div class="report-block">
+          <div class="report-block-label">2. Equipment &amp; Software Used</div>
+          <div class="report-block-area">
+            ${createAnswerLines(4)}
+          </div>
+        </div>
+
+        <div class="report-block">
+          <div class="report-block-label">3. Procedure Summary</div>
+          <div class="report-block-area">
+            ${createAnswerLines(6)}
+          </div>
+        </div>
+
+        <div class="report-block">
+          <div class="report-block-label">4. Results &amp; Observations</div>
+          <div class="report-block-area">
+            ${createAnswerLines(6)}
+          </div>
+        </div>
+
+        <div class="report-block">
+          <div class="report-block-label">5. Difficulties &amp; Troubleshooting</div>
+          <div class="report-block-area">
+            ${createAnswerLines(4)}
+          </div>
+        </div>
+
+        <div class="report-block">
+          <div class="report-block-label">6. Conclusion &amp; Reflection</div>
+          <div class="report-block-area">
+            ${createAnswerLines(4)}
+          </div>
+        </div>
+
+        <div class="report-block" style="margin-top:10px;">
+          <div class="report-block-label">TA Comments &amp; Signature</div>
+          <div class="report-block-area">
+            ${createAnswerLines(3)}
+          </div>
+        </div>
+      `;
+        return page;
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        const manual = document.getElementById("manual");
+        const weekPages = Array.from(document.querySelectorAll(".week-page"));
+
+        // Insert questionnaire and report pages immediately after each week page
+        weekPages.forEach((weekPage) => {
+          const weekNumber = Number(weekPage.getAttribute("data-week"));
+          const weekMeta = weeks.find((w) => w.number === weekNumber);
+          if (!weekMeta) return;
+
+          const questionnaire = createQuestionnairePage(weekMeta);
+          const report = createReportPage(weekMeta);
+
+          if (weekPage.nextSibling) {
+            manual.insertBefore(report, weekPage.nextSibling);
+            manual.insertBefore(questionnaire, report);
+          } else {
+            manual.appendChild(questionnaire);
+            manual.appendChild(report);
+          }
+        });
+
+        // Download PDF handler
+        const downloadBtn = document.getElementById("download-btn");
+        downloadBtn.addEventListener("click", () => {
+          const element = document.getElementById("manual");
+
+          const opt = {
+            margin: [10, 10, 10, 10],
+            filename: "COT201_Workshop_Practice_I_Lab_Manual.pdf",
+            image: { type: "jpeg", quality: 0.98 },
+            html2canvas: {
+              scale: 2,
+              useCORS: true,
+            },
+            jsPDF: {
+              unit: "mm",
+              format: "a4",
+              orientation: "portrait",
+            },
+            pagebreak: { mode: ["css", "legacy"] },
+          };
+
+          html2pdf().set(opt).from(element).save();
+        });
+      });
+    </script>
+  </body>
+</html>

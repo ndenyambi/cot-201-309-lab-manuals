@@ -1,0 +1,3271 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>COT201 – Workshop Practice I (Computer) | Laboratory Manual</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- html2canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- html2pdf.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+      body {
+        counter-reset: page;
+        font-family: "Inter", sans-serif;
+      }
+      .page::after {
+        counter-increment: page;
+        content: "Page " counter(page);
+        position: absolute;
+        bottom: 5mm;
+        right: 13mm;
+        font-size: 0.7rem;
+        color: #9ca3af;
+      }
+      @media print {
+        .toolbar {
+          display: none;
+        }
+        .page {
+          box-shadow: none;
+          margin: 0 auto;
+          page-break-after: always;
+          width: 210mm;
+          min-height: 297mm;
+        }
+      }
+      .font-serif {
+        font-family: "Merriweather", serif;
+      }
+    </style>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#003f72",
+              primaryLight: "#e0ecf6",
+              accent: "#c68c2b",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+
+  <body
+    class="bg-gradient-to-br from-blue-50 via-gray-100 to-blue-100 p-4 md:p-8"
+  >
+    <!-- Toolbar -->
+    <div class="max-w-[210mm] mx-auto mb-4 flex justify-end">
+      <button
+        id="download-btn"
+        class="bg-primary hover:bg-blue-900 text-white font-bold py-3 px-8 rounded-full shadow-2xl transition-all duration-300 transform hover:scale-105 uppercase tracking-wider text-sm"
+      >
+        📥 Download PDF
+      </button>
+    </div>
+
+    <main id="manual">
+      <!-- COVER PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] max-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-10 relative overflow-hidden"
+      >
+        <!-- Decorative background patterns -->
+        <div
+          class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-blue-100 to-transparent rounded-full opacity-30 -mr-32 -mt-32"
+        ></div>
+        <div
+          class="absolute bottom-0 left-0 w-64 h-64 bg-gradient-to-tr from-blue-50 to-transparent rounded-full opacity-40 -ml-32 -mb-32"
+        ></div>
+
+        <!-- Header -->
+        <div class="relative z-10 border-b-4 border-primary pb-6 mb-8">
+          <div
+            class="text-primary text-xs uppercase tracking-widest font-bold mb-2"
+          >
+            College of Technology
+          </div>
+          <h1
+            class="font-serif text-5xl font-black text-primary mb-3 leading-tight"
+          >
+            COT201
+          </h1>
+          <h2 class="font-serif text-3xl font-bold text-gray-800 mb-2">
+            Workshop Practice I (Computer)
+          </h2>
+          <p class="text-lg text-gray-600 font-medium">
+            Laboratory Manual • A4 Printable Version
+          </p>
+          <p class="text-sm text-gray-500 mt-2 max-w-2xl">
+            A comprehensive hands-on workshop course in computer hardware,
+            software installation, and basic networking.
+          </p>
+        </div>
+
+        <!-- Hero Image Section -->
+        <div
+          class="relative z-10 rounded-2xl overflow-hidden shadow-xl mb-6 h-56"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=1600&h=900&fit=crop"
+            alt="Computer Laboratory"
+            class="w-full h-full object-cover"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"
+          ></div>
+          <div
+            class="absolute inset-0 p-6 flex flex-col justify-between text-white"
+          >
+            <div>
+              <span
+                class="inline-flex items-center gap-2 px-3 py-1 bg-blue-600 rounded-full text-xs font-bold uppercase tracking-wider"
+              >
+                <span>💻</span> Computer Laboratory • Level 200
+              </span>
+              <h3 class="font-serif text-2xl font-bold mt-3 mb-2 leading-tight">
+                Hands-on skills for real-world computer systems
+              </h3>
+              <p class="text-sm opacity-95 max-w-xl leading-relaxed">
+                From identifying components to installing operating systems and
+                building basic networks, this manual guides you through each
+                practical step in a structured, safe, and professional way.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs opacity-90">
+              <span>📍 Old Library • University of Buea</span>
+              <span>📅 Academic Year: 2025/2026</span>
+              <span>📚 Semester: First Semester</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course Details Grid -->
+        <div class="relative z-10 grid grid-cols-2 gap-3 mb-6 text-sm">
+          <div
+            class="bg-gradient-to-br from-blue-50 to-white p-3 rounded-xl border border-blue-100"
+          >
+            <span class="font-bold text-gray-700">Course Code:</span>
+            <span class="ml-2 text-primary font-semibold">COT201</span>
+          </div>
+          <div
+            class="bg-gradient-to-br from-blue-50 to-white p-3 rounded-xl border border-blue-100"
+          >
+            <span class="font-bold text-gray-700">Credits:</span>
+            <span class="ml-2 text-primary font-semibold">3</span>
+          </div>
+          <div
+            class="bg-gradient-to-br from-blue-50 to-white p-3 rounded-xl border border-blue-100"
+          >
+            <span class="font-bold text-gray-700">Level:</span>
+            <span class="ml-2 text-primary font-semibold"
+              >200 (Computer Science)</span
+            >
+          </div>
+          <div
+            class="bg-gradient-to-br from-blue-50 to-white p-3 rounded-xl border border-blue-100"
+          >
+            <span class="font-bold text-gray-700">Venue:</span>
+            <span class="ml-2 text-gray-800"
+              >Old Library, University of Buea</span
+            >
+          </div>
+          <div
+            class="col-span-2 bg-gradient-to-br from-blue-50 to-white p-3 rounded-xl border border-blue-100"
+          >
+            <span class="font-bold text-gray-700">Instructors:</span>
+            <span class="ml-2 text-gray-800 text-xs"
+              >Mr NGATTA George Tarh / Dr MELINGUI MELONO Robert Landry / Mr
+              Nfor Nde Nyambi</span
+            >
+          </div>
+        </div>
+
+        <!-- Info Box -->
+        <div
+          class="relative z-10 bg-gradient-to-r from-amber-50 to-yellow-50 border-l-4 border-accent p-4 rounded-xl shadow-md"
+        >
+          <p class="text-xs text-gray-700 leading-relaxed">
+            <span class="font-bold text-amber-900">📖 About This Manual:</span>
+            This A4-formatted laboratory manual is designed for printing and
+            professional use. Each week includes: a detailed lab description, a
+            dedicated questionnaire page, and a structured laboratory report
+            page to support reflection, assessment, and academic record-keeping.
+          </p>
+        </div>
+      </section>
+
+      <!-- COURSE OVERVIEW PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-primary text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            COT201 · Workshop Practice I (Computer)
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary">
+            Course Overview
+          </h1>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 mb-6">
+          <div class="col-span-2">
+            <p class="text-sm leading-relaxed mb-4 text-gray-700">
+              COT201 Workshop Practice I introduces students to the fundamental
+              hardware and software components that make up modern computer
+              systems. Through structured, hands-on laboratory sessions, you
+              will gain practical experience in:
+            </p>
+            <ul class="space-y-2 text-sm text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Identifying and handling internal and external computer
+                  components</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Assembling, configuring, and maintaining desktop
+                  systems</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Preparing bootable media and installing Windows operating
+                  systems</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Configuring BIOS/UEFI and managing disk partitions</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Using the Command Prompt and basic networking tools</span>
+              </li>
+            </ul>
+            <p class="text-sm leading-relaxed text-gray-700">
+              Throughout the course, you will apply
+              <span class="font-bold text-blue-700">safety protocols</span>,
+              <span class="font-bold text-blue-700"
+                >systematic troubleshooting</span
+              >, and
+              <span class="font-bold text-blue-700">clear documentation</span>
+              to build solid professional practice.
+            </p>
+          </div>
+
+          <aside
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 shadow-lg"
+          >
+            <div
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Core Competency Domains
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-center gap-2">
+                <span class="text-blue-600">✓</span>
+                <span>Hardware Fundamentals</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-blue-600">✓</span>
+                <span>Operating System Installation</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-blue-600">✓</span>
+                <span>System Maintenance & Security</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-blue-600">✓</span>
+                <span>Disk & BIOS Configuration</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-blue-600">✓</span>
+                <span>Command-Line Skills</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-blue-600">✓</span>
+                <span>Basic Networking</span>
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide mt-4"
+            >
+              Professional Practices
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700">
+              <li class="flex items-center gap-2">
+                <span class="text-green-600">✓</span>
+                <span>ESD and hardware safety</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-600">✓</span>
+                <span>Documentation for every change</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-600">✓</span>
+                <span>Structured lab evidence</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="mt-8">
+          <h2 class="font-serif text-2xl font-bold text-primary mb-3">
+            Course Philosophy
+          </h2>
+          <p
+            class="text-sm leading-relaxed text-gray-700 bg-gray-50 p-4 rounded-xl border-l-4 border-primary"
+          >
+            By the end of this course, you should be able to build, configure,
+            maintain, and troubleshoot personal computer systems—competencies
+            that are essential for any computer science professional. Each lab
+            is designed as a realistic scenario you might face in a technical
+            support role, an IT department, or a technology startup.
+          </p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-2 gap-4">
+          <img
+            src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=400&h=300&fit=crop"
+            alt="Motherboard components"
+            class="w-full h-48 object-cover rounded-xl shadow-md"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=300&fit=crop"
+            alt="Computer assembly workspace"
+            class="w-full h-48 object-cover rounded-xl shadow-md"
+          />
+        </div>
+      </section>
+
+      <!-- LEARNING OBJECTIVES PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-primary text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            COT201 · Workshop Practice I (Computer)
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary">
+            Learning Objectives & Outcomes
+          </h1>
+        </div>
+
+        <p class="text-sm leading-relaxed mb-6 text-gray-700">
+          Upon successful completion of COT201, students will be able to
+          demonstrate competency in the following areas:
+        </p>
+
+        <div
+          class="overflow-hidden rounded-xl border border-gray-200 shadow-md"
+        >
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-gradient-to-r from-primary to-blue-800 text-white">
+                <th class="p-3 text-left font-bold w-12">#</th>
+                <th class="p-3 text-left font-bold">Competency Area</th>
+                <th class="p-3 text-left font-bold">Expected Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                class="border-b border-gray-200 hover:bg-blue-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">1</td>
+                <td class="p-3 font-semibold text-gray-800">
+                  Component Identification
+                </td>
+                <td class="p-3 text-gray-700">
+                  Accurately identify major computer hardware components
+                  including motherboards, processors, memory modules, storage
+                  devices, power supplies, and peripheral interfaces.
+                </td>
+              </tr>
+              <tr
+                class="border-b border-gray-200 bg-gray-50 hover:bg-blue-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">2</td>
+                <td class="p-3 font-semibold text-gray-800">
+                  Operating System Installation
+                </td>
+                <td class="p-3 text-gray-700">
+                  Create bootable installation media, partition storage devices
+                  appropriately, and perform clean installations of Windows
+                  operating systems following best practices.
+                </td>
+              </tr>
+              <tr
+                class="border-b border-gray-200 hover:bg-blue-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">3</td>
+                <td class="p-3 font-semibold text-gray-800">
+                  BIOS/UEFI Configuration
+                </td>
+                <td class="p-3 text-gray-700">
+                  Access and navigate BIOS/UEFI settings, configure boot order,
+                  enable/disable hardware features, and understand basic system
+                  firmware operations.
+                </td>
+              </tr>
+              <tr
+                class="border-b border-gray-200 bg-gray-50 hover:bg-blue-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">4</td>
+                <td class="p-3 font-semibold text-gray-800">
+                  Command-Line Proficiency
+                </td>
+                <td class="p-3 text-gray-700">
+                  Execute essential Command Prompt commands for system
+                  navigation, file management, network diagnostics, and basic
+                  troubleshooting tasks.
+                </td>
+              </tr>
+              <tr
+                class="border-b border-gray-200 hover:bg-blue-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">5</td>
+                <td class="p-3 font-semibold text-gray-800">
+                  Basic Networking Skills
+                </td>
+                <td class="p-3 text-gray-700">
+                  Configure wireless connections, crimp and test network cables
+                  to industry standards, and establish direct PC-to-PC
+                  connections for file sharing.
+                </td>
+              </tr>
+              <tr class="bg-gray-50 hover:bg-blue-50 transition-colors">
+                <td class="p-3 font-bold text-primary">6</td>
+                <td class="p-3 font-semibold text-gray-800">
+                  Safety & Maintenance
+                </td>
+                <td class="p-3 text-gray-700">
+                  Apply proper ESD precautions, follow power-down procedures,
+                  maintain organized cable management, and document all system
+                  modifications.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 14-WEEK SCHEDULE PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-primary text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            COT201 · Workshop Practice I (Computer)
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary">
+            14-Week Laboratory Schedule
+          </h1>
+        </div>
+
+        <p
+          class="text-sm leading-relaxed mb-6 text-gray-700 bg-blue-50 p-4 rounded-xl border-l-4 border-blue-600"
+        >
+          <span class="font-bold text-blue-900">📅 Course Structure:</span> The
+          course is structured as a progressive journey from basic hardware
+          recognition to complete system configuration and networking. Each week
+          builds upon previous knowledge.
+        </p>
+
+        <div
+          class="overflow-hidden rounded-xl border border-gray-200 shadow-md mb-6"
+        >
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-gradient-to-r from-primary to-blue-800 text-white">
+                <th class="p-3 text-left font-bold w-20">Week</th>
+                <th class="p-3 text-left font-bold">Topic</th>
+                <th class="p-3 text-left font-bold">Focus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                class="border-b border-gray-200 hover:bg-green-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">1</td>
+                <td class="p-3 font-semibold text-gray-800">PC System Tour</td>
+                <td class="p-3 text-gray-700">
+                  Computer case, ports, peripherals
+                </td>
+              </tr>
+              <tr
+                class="border-b border-gray-200 bg-gray-50 hover:bg-green-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">2</td>
+                <td class="p-3 font-semibold text-gray-800">
+                  Motherboard Anatomy
+                </td>
+                <td class="p-3 text-gray-700">
+                  Socket types, RAM slots, PCIe, headers
+                </td>
+              </tr>
+              <tr
+                class="border-b border-gray-200 hover:bg-green-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">3</td>
+                <td class="p-3 font-semibold text-gray-800">
+                  Processor Technology
+                </td>
+                <td class="p-3 text-gray-700">
+                  CPU families and feature comparison
+                </td>
+              </tr>
+              <tr
+                class="border-b border-gray-200 bg-gray-50 hover:bg-green-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">4</td>
+                <td class="p-3 font-semibold text-gray-800">Memory Modules</td>
+                <td class="p-3 text-gray-700">
+                  RAM vs ROM, safe DIMM installation
+                </td>
+              </tr>
+              <tr
+                class="border-b border-gray-200 hover:bg-green-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">5</td>
+                <td class="p-3 font-semibold text-gray-800">I/O Devices</td>
+                <td class="p-3 text-gray-700">
+                  Input/output hardware and drivers
+                </td>
+              </tr>
+              <tr
+                class="border-b border-gray-200 bg-gray-50 hover:bg-green-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">6</td>
+                <td class="p-3 font-semibold text-gray-800">Bootable Media</td>
+                <td class="p-3 text-gray-700">
+                  Create USB installer, begin Windows setup
+                </td>
+              </tr>
+              <tr
+                class="border-b border-gray-200 hover:bg-green-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">7</td>
+                <td class="p-3 font-semibold text-gray-800">OS Installation</td>
+                <td class="p-3 text-gray-700">
+                  Disk partitioning, complete Windows install
+                </td>
+              </tr>
+              <tr
+                class="border-b border-gray-200 bg-gray-50 hover:bg-green-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">8</td>
+                <td class="p-3 font-semibold text-gray-800">
+                  System Maintenance
+                </td>
+                <td class="p-3 text-gray-700">
+                  OS security and maintenance basics
+                </td>
+              </tr>
+              <tr
+                class="border-b border-gray-200 hover:bg-green-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">9</td>
+                <td class="p-3 font-semibold text-gray-800">
+                  Software & Specs
+                </td>
+                <td class="p-3 text-gray-700">
+                  Application installation, reading system info
+                </td>
+              </tr>
+              <tr
+                class="border-b border-gray-200 bg-gray-50 hover:bg-green-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">10</td>
+                <td class="p-3 font-semibold text-gray-800">
+                  Productivity Tools
+                </td>
+                <td class="p-3 text-gray-700">
+                  MS Word and Paint fundamentals
+                </td>
+              </tr>
+              <tr
+                class="border-b border-gray-200 hover:bg-green-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">11</td>
+                <td class="p-3 font-semibold text-gray-800">
+                  Partition Management
+                </td>
+                <td class="p-3 text-gray-700">
+                  Create, delete, and merge disk partitions
+                </td>
+              </tr>
+              <tr
+                class="border-b border-gray-200 bg-gray-50 hover:bg-green-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">12</td>
+                <td class="p-3 font-semibold text-gray-800">
+                  BIOS Configuration
+                </td>
+                <td class="p-3 text-gray-700">
+                  Access BIOS, prepare boot media
+                </td>
+              </tr>
+              <tr
+                class="border-b border-gray-200 hover:bg-green-50 transition-colors"
+              >
+                <td class="p-3 font-bold text-primary">13</td>
+                <td class="p-3 font-semibold text-gray-800">Command Prompt</td>
+                <td class="p-3 text-gray-700">
+                  Essential CLI commands and navigation
+                </td>
+              </tr>
+              <tr class="bg-gray-50 hover:bg-green-50 transition-colors">
+                <td class="p-3 font-bold text-primary">14</td>
+                <td class="p-3 font-semibold text-gray-800">
+                  Networking Basics
+                </td>
+                <td class="p-3 text-gray-700">
+                  Wireless setup, cable crimping, PC linking
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-amber-50 to-yellow-50 border-l-4 border-accent p-5 rounded-xl shadow-md"
+        >
+          <p class="text-sm text-gray-800 leading-relaxed">
+            <span class="font-bold text-amber-900">📝 Important:</span> At the
+            end of each week, complete the
+            <strong>Week Questionnaire</strong> and the
+            <strong>Week Laboratory Report</strong> pages included in this
+            manual. These pages form part of your continuous assessment and will
+            be checked and signed by the teaching assistant (TA).
+          </p>
+        </div>
+      </section>
+
+      <!-- WEEK 1 PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+        data-week="1"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-green-700 text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            Weeks 1–4 · Hardware Fundamentals
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary mb-2">
+            Week 1 – General PC System Tour
+          </h1>
+          <p class="text-sm text-gray-600">
+            External case layout, ports, peripherals, and internal overview.
+          </p>
+        </div>
+
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-800 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+        >
+          Week 1 · Hardware Fundamentals
+        </span>
+
+        <div class="grid grid-cols-3 gap-6 mt-4">
+          <div class="col-span-2">
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Learning Goals
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Identify external computer case components and form
+                  factors</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Recognise common ports (USB, HDMI, audio, Ethernet)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Distinguish between input and output peripherals</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Understand the high-level internal layout of a desktop
+                  PC</span
+                >
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Resources & Tools
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-center gap-2">
+                <span class="text-purple-600">✓</span>
+                <span>Desktop PC case, keyboard, mouse, monitor</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-purple-600">✓</span>
+                <span>Port identification chart</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-purple-600">✓</span>
+                <span>ESD wrist strap</span>
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Procedure Checklist
+            </h3>
+            <ul class="space-y-2 text-xs text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Put on and correctly ground the ESD wrist strap.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Identify power button, reset button, LEDs and case form
+                  factor.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Locate and label all rear-panel ports (USB, video, audio,
+                  Ethernet).</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Identify front-panel connections (USB, audio, card
+                  readers).</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Connect keyboard, mouse, and monitor to appropriate
+                  ports.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >After powering down and unplugging, remove side panel
+                  carefully.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Observe the internal layout without touching
+                  components.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Document findings with labelled sketches or photos.</span>
+              </li>
+            </ul>
+          </div>
+
+          <aside
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 shadow-lg"
+          >
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Evidence Required
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Photo or sketch of labelled rear-panel ports</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span
+                  >Sketch of internal case layout (motherboard, PSU, drives,
+                  fans)</span
+                >
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide mt-4"
+            >
+              Self-Check
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-green-600">?</span>
+                <span>Can you distinguish USB 2.0 vs USB 3.x ports?</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-600">?</span>
+                <span>Can you list three input and three output devices?</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-600">?</span>
+                <span>Can you explain why ESD precautions are essential?</span>
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-2 uppercase tracking-wide mt-4"
+            >
+              TA Sign-Off
+            </div>
+            <div class="text-xs text-gray-700 space-y-1">
+              <p>TA Name: ____________________</p>
+              <p>Date: ________________________</p>
+            </div>
+          </aside>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1591799265444-d66432b91588?w=800&h=300&fit=crop"
+          alt="Computer ports and connections"
+          class="w-full h-32 object-cover rounded-xl shadow-md mt-4"
+        />
+      </section>
+
+      <!-- WEEK 2 PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+        data-week="2"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-green-700 text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            Weeks 1–4 · Hardware Fundamentals
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary mb-2">
+            Week 2 – Motherboard Anatomy
+          </h1>
+          <p class="text-sm text-gray-600">
+            CPU socket types, RAM slots, expansion buses, and essential
+            motherboard headers.
+          </p>
+        </div>
+
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-800 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+        >
+          Week 2 · Hardware Fundamentals
+        </span>
+
+        <div class="grid grid-cols-3 gap-6 mt-4">
+          <div class="col-span-2">
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Learning Goals
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Identify CPU socket types (LGA, PGA, BGA)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Locate RAM slots and understand DIMM configurations</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Recognise PCIe expansion slots and their purpose</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Identify motherboard power, SATA, and front-panel
+                  headers</span
+                >
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Resources & Tools
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-center gap-2">
+                <span class="text-purple-600">✓</span>
+                <span>ATX motherboard (removed from case)</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-purple-600">✓</span>
+                <span>Motherboard manual or manufacturer datasheet</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-purple-600">✓</span>
+                <span>Magnifying glass (optional)</span>
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Procedure Checklist
+            </h3>
+            <ul class="space-y-2 text-xs text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Ground yourself with an ESD strap before handling the
+                  board.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Locate and identify the CPU socket; record the socket
+                  type.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Count RAM slots and identify the DDR generation
+                  (DDR3/4/5).</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Identify PCIe x16, x4, and x1 slots and typical devices for
+                  each.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Locate SATA ports and count available connections.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Find 24-pin ATX power and 8-pin CPU power connectors.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Identify front-panel headers (power, reset, LEDs, USB,
+                  audio).</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Locate the CMOS battery and note its position.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Mark each component on a printed diagram or neat
+                  sketch.</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <aside
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 shadow-lg"
+          >
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Evidence Required
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Completed motherboard diagram with labels</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Socket type and chipset noted</span>
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide mt-4"
+            >
+              Self-Check
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-green-600">?</span>
+                <span
+                  >Can you explain the difference between PCIe x16 and x1?</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-600">?</span>
+                <span
+                  >Can you point to the front-panel header without checking the
+                  manual?</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-600">?</span>
+                <span
+                  >Can you safely remove and reinstall the CMOS battery?</span
+                >
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-2 uppercase tracking-wide mt-4"
+            >
+              TA Sign-Off
+            </div>
+            <div class="text-xs text-gray-700 space-y-1">
+              <p>TA Name: ____________________</p>
+              <p>Date: ________________________</p>
+            </div>
+          </aside>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1555617981-dac3880eac6e?w=800&h=300&fit=crop"
+          alt="Computer motherboard close-up"
+          class="w-full h-32 object-cover rounded-xl shadow-md mt-4"
+        />
+      </section>
+
+      <!-- WEEK 3 PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+        data-week="3"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-green-700 text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            Weeks 1–4 · Hardware Fundamentals
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary mb-2">
+            Week 3 – CPU Families & Features
+          </h1>
+          <p class="text-sm text-gray-600">
+            Comparing Intel and AMD processors by cores, threads, clocks, and
+            generations.
+          </p>
+        </div>
+
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-800 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+        >
+          Week 3 · Hardware Fundamentals
+        </span>
+
+        <div class="grid grid-cols-3 gap-6 mt-4">
+          <div class="col-span-2">
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Learning Goals
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Distinguish between Intel and AMD desktop processor
+                  families</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Interpret CPU specifications: cores, threads, base/boost
+                  clock</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Identify processor generations using model numbers</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Compare TDP and integrated graphics features</span>
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Resources & Tools
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-center gap-2">
+                <span class="text-purple-600">✓</span>
+                <span>Sample CPU packages (Intel Core, AMD Ryzen)</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-purple-600">✓</span>
+                <span
+                  >Manufacturer specification sheets or official websites</span
+                >
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-purple-600">✓</span>
+                <span>CPU comparison chart template</span>
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Procedure Checklist
+            </h3>
+            <ul class="space-y-2 text-xs text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Examine physical CPU samples and note pin or pad
+                  layout.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Research current Intel Core lineup (i3, i5, i7, i9).</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Research current AMD Ryzen lineup (3, 5, 7, 9).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Record cores, threads, and clock speeds for at least six
+                  models.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Determine generation (e.g. 13th Gen Intel, Ryzen 7000
+                  series).</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Compare TDP values and presence/absence of integrated
+                  graphics.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Summarise which CPUs are better suited for entry-level labs
+                  and why.</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <aside
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 shadow-lg"
+          >
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Evidence Required
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Completed comparison chart for ≥ 6 CPUs</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Short paragraph comparing two CPUs of your choice</span>
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide mt-4"
+            >
+              Self-Check
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-green-600">?</span>
+                <span>Can you define "core" vs "thread" clearly?</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-600">?</span>
+                <span>Can you justify a CPU choice for a student lab PC?</span>
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-2 uppercase tracking-wide mt-4"
+            >
+              TA Sign-Off
+            </div>
+            <div class="text-xs text-gray-700 space-y-1">
+              <p>TA Name: ____________________</p>
+              <p>Date: ________________________</p>
+            </div>
+          </aside>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1555617981-dac3880eac6e?w=800&h=300&fit=crop"
+          alt="CPU processor"
+          class="w-full h-32 object-cover rounded-xl shadow-md mt-4"
+        />
+      </section>
+
+      <!-- WEEK 4 PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+        data-week="4"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-green-700 text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            Weeks 1–4 · Hardware Fundamentals
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary mb-2">
+            Week 4 – Memory Modules (RAM vs ROM)
+          </h1>
+          <p class="text-sm text-gray-600">
+            Installing and verifying DIMMs safely; understanding RAM
+            characteristics and configurations.
+          </p>
+        </div>
+
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-800 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+        >
+          Week 4 · Hardware Fundamentals
+        </span>
+
+        <div class="grid grid-cols-3 gap-6 mt-4">
+          <div class="col-span-2">
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Learning Goals
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Differentiate between RAM (volatile) and ROM
+                  (non-volatile)</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Identify DDR3, DDR4, and DDR5 DIMM modules by notch
+                  position</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Install RAM modules safely and correctly</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Verify installed memory in BIOS/UEFI</span>
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Resources & Tools
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-center gap-2">
+                <span class="text-purple-600">✓</span>
+                <span>Assorted RAM modules (DDR3/4/5)</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-purple-600">✓</span>
+                <span>Motherboard with RAM slots</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-purple-600">✓</span>
+                <span>ESD strap and motherboard manual</span>
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Procedure Checklist
+            </h3>
+            <ul class="space-y-2 text-xs text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Ground yourself before handling modules.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Observe notch position and compare across DDR
+                  generations.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Inspect motherboard manual for recommended slot
+                  population.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Open slot clips; align module carefully with the slot
+                  key.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Apply even pressure until clips lock automatically.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Power on the system and enter BIOS/UEFI.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Verify total RAM capacity and speed reported.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Record the configuration in your notes.</span>
+              </li>
+            </ul>
+          </div>
+
+          <aside
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 shadow-lg"
+          >
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Evidence Required
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Photo of correctly installed RAM module</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Screenshot or note of detected RAM in BIOS</span>
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide mt-4"
+            >
+              Self-Check
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-green-600">?</span>
+                <span
+                  >Can you explain RAM vs ROM with one clear example each?</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-600">?</span>
+                <span>Can you detect when a module is not fully seated?</span>
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-2 uppercase tracking-wide mt-4"
+            >
+              TA Sign-Off
+            </div>
+            <div class="text-xs text-gray-700 space-y-1">
+              <p>TA Name: ____________________</p>
+              <p>Date: ________________________</p>
+            </div>
+          </aside>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1562976540-1502c2145186?w=800&h=300&fit=crop"
+          alt="RAM memory modules"
+          class="w-full h-32 object-cover rounded-xl shadow-md mt-4"
+        />
+      </section>
+
+      <!-- WEEK 5 PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+        data-week="5"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-purple-700 text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            Weeks 5–7 · Operating System Preparation
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary mb-2">
+            Week 5 – Input/Output Devices & Drivers
+          </h1>
+          <p class="text-sm text-gray-600">
+            Classifying peripherals and managing device drivers in Windows.
+          </p>
+        </div>
+
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 text-purple-800 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+        >
+          Week 5 · OS Preparation
+        </span>
+
+        <div class="grid grid-cols-3 gap-6 mt-4">
+          <div class="col-span-2">
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Learning Goals
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Classify common devices as input, output or
+                  input/output</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Understand the role of device drivers</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Use Device Manager to inspect and update drivers</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Troubleshoot basic driver conflicts</span>
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Resources & Tools
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-center gap-2">
+                <span class="text-purple-600">✓</span>
+                <span>Windows PC with internet access</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-purple-600">✓</span>
+                <span>USB peripherals (printer, webcam, etc.)</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-purple-600">✓</span>
+                <span>Device Manager access (administrator)</span>
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Procedure Checklist
+            </h3>
+            <ul class="space-y-2 text-xs text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Open Device Manager and review installed hardware
+                  categories.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Connect a new USB device and observe driver
+                  installation.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Inspect driver details and version information.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Practice updating a driver from Windows Update.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Identify any devices with warning icons and research
+                  solutions.</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <aside
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 shadow-lg"
+          >
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Evidence Required
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span
+                  >Screenshot of Device Manager highlighting one device</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span
+                  >Short note describing one driver update you performed</span
+                >
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide mt-4"
+            >
+              Self-Check
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-green-600">?</span>
+                <span
+                  >Can you explain why drivers must match hardware and OS?</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-600">?</span>
+                <span>Can you recognise the symbol for a driver problem?</span>
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-2 uppercase tracking-wide mt-4"
+            >
+              TA Sign-Off
+            </div>
+            <div class="text-xs text-gray-700 space-y-1">
+              <p>TA Name: ____________________</p>
+              <p>Date: ________________________</p>
+            </div>
+          </aside>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800&h=300&fit=crop"
+          alt="Computer peripherals"
+          class="w-full h-32 object-cover rounded-xl shadow-md mt-4"
+        />
+      </section>
+
+      <!-- WEEK 6 PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+        data-week="6"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-purple-700 text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            Weeks 5–7 · Operating System Preparation
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary mb-2">
+            Week 6 – Bootable USB Creation & Windows Install (Part 1)
+          </h1>
+          <p class="text-sm text-gray-600">
+            Creating Windows installation media and booting from USB.
+          </p>
+        </div>
+
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 text-purple-800 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+        >
+          Week 6 · OS Preparation
+        </span>
+
+        <div class="grid grid-cols-3 gap-6 mt-4">
+          <div class="col-span-2">
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Learning Goals
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Create a bootable Windows installation USB drive</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Configure BIOS/UEFI boot order to prioritise USB</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Navigate the initial Windows Setup screens</span>
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Key Steps
+            </h3>
+            <ul class="space-y-2 text-xs text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Download and run Microsoft Media Creation Tool.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Select language, edition, architecture; choose USB as
+                  target.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Safely eject the completed bootable USB.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Enter BIOS/UEFI on target PC and change boot priority.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Boot from USB and capture the first Windows Setup
+                  screen.</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <aside
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 shadow-lg"
+          >
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Evidence Required
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Photo of Media Creation Tool during USB creation</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span
+                  >Photo or screenshot of initial Windows Setup welcome
+                  screen</span
+                >
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-2 uppercase tracking-wide mt-4"
+            >
+              TA Sign-Off
+            </div>
+            <div class="text-xs text-gray-700 space-y-1">
+              <p>TA Name: ____________________</p>
+              <p>Date: ________________________</p>
+            </div>
+          </aside>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=800&h=300&fit=crop"
+          alt="USB drive and computer"
+          class="w-full h-32 object-cover rounded-xl shadow-md mt-4"
+        />
+      </section>
+
+      <!-- WEEK 7 PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+        data-week="7"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-purple-700 text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            Weeks 5–7 · Operating System Preparation
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary mb-2">
+            Week 7 – Disk Partitioning & Windows Install (Part 2)
+          </h1>
+          <p class="text-sm text-gray-600">
+            Partitioning disks during installation and completing Windows setup.
+          </p>
+        </div>
+
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 text-purple-800 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+        >
+          Week 7 · OS Installation
+        </span>
+
+        <div class="grid grid-cols-3 gap-6 mt-4">
+          <div class="col-span-2">
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Learning Goals
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Understand disk partitions and system-reserved areas</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Create, delete, and format partitions</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Complete Windows installation and initial configuration</span
+                >
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Key Steps
+            </h3>
+            <ul class="space-y-2 text-xs text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >At "Where do you want to install Windows?", examine existing
+                  partitions.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >For a clean install, delete old partitions on the target disk
+                  (with approval).</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Create a new primary partition and let Windows create system
+                  partitions.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Format the primary partition and continue installation.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Complete account creation, region, keyboard and privacy
+                  settings.</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <aside
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 shadow-lg"
+          >
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Evidence Required
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Screenshot of partition layout during setup</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Screenshot of completed Windows desktop</span>
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-2 uppercase tracking-wide mt-4"
+            >
+              TA Sign-Off
+            </div>
+            <div class="text-xs text-gray-700 space-y-1">
+              <p>TA Name: ____________________</p>
+              <p>Date: ________________________</p>
+            </div>
+          </aside>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=800&h=300&fit=crop"
+          alt="Windows installation screen"
+          class="w-full h-32 object-cover rounded-xl shadow-md mt-4"
+        />
+      </section>
+
+      <!-- WEEK 8 PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+        data-week="8"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-orange-700 text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            Weeks 8–10 · System Configuration
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary mb-2">
+            Week 8 – OS Maintenance & Security Basics
+          </h1>
+          <p class="text-sm text-gray-600">
+            Windows Update, Windows Defender, disk cleanup, and restore points.
+          </p>
+        </div>
+
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-orange-100 text-orange-800 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+        >
+          Week 8 · System Configuration
+        </span>
+
+        <div class="grid grid-cols-3 gap-6 mt-4">
+          <div class="col-span-2">
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Learning Goals
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Configure and run Windows Update</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Verify Windows Defender antivirus configuration</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Perform disk cleanup to free storage space</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Create a system restore point</span>
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Key Steps
+            </h3>
+            <ul class="space-y-2 text-xs text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Open Settings → Windows Update; check for and install
+                  updates.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Open Windows Security; confirm Defender is active.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Run a Quick Scan and review results.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Use Disk Cleanup to remove temporary files and system
+                  files.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Create and document a system restore point.</span>
+              </li>
+            </ul>
+          </div>
+
+          <aside
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 shadow-lg"
+          >
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Evidence Required
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Screenshot of Windows Update status</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span
+                  >Screenshot showing restore point creation confirmation</span
+                >
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-2 uppercase tracking-wide mt-4"
+            >
+              TA Sign-Off
+            </div>
+            <div class="text-xs text-gray-700 space-y-1">
+              <p>TA Name: ____________________</p>
+              <p>Date: ________________________</p>
+            </div>
+          </aside>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&h=300&fit=crop"
+          alt="Windows security interface"
+          class="w-full h-32 object-cover rounded-xl shadow-md mt-4"
+        />
+      </section>
+
+      <!-- WEEK 9 PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+        data-week="9"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-orange-700 text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            Weeks 8–10 · System Configuration
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary mb-2">
+            Week 9 – Software Installation & Reading PC Specifications
+          </h1>
+          <p class="text-sm text-gray-600">
+            Installing applications safely and documenting full system
+            specifications.
+          </p>
+        </div>
+
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-orange-100 text-orange-800 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+        >
+          Week 9 · System Configuration
+        </span>
+
+        <div class="grid grid-cols-3 gap-6 mt-4">
+          <div class="col-span-2">
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Learning Goals
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Install software from trusted, official sources</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Use System Information (msinfo32) to view hardware
+                  details</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Identify CPU, RAM, storage, GPU and BIOS information</span
+                >
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Key Steps
+            </h3>
+            <ul class="space-y-2 text-xs text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Download one application from its official website.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Perform a custom installation and avoid bundled extras.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Open System Information and record key system fields.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Use Device Manager or Disk Management to inspect storage
+                  devices.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Summarise the PC's capabilities in a short specification
+                  sheet.</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <aside
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 shadow-lg"
+          >
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Evidence Required
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span
+                  >Installed application list (short note or screenshot)</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>System specification summary document</span>
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-2 uppercase tracking-wide mt-4"
+            >
+              TA Sign-Off
+            </div>
+            <div class="text-xs text-gray-700 space-y-1">
+              <p>TA Name: ____________________</p>
+              <p>Date: ________________________</p>
+            </div>
+          </aside>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=300&fit=crop"
+          alt="Computer system information"
+          class="w-full h-32 object-cover rounded-xl shadow-md mt-4"
+        />
+      </section>
+
+      <!-- WEEK 10 PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+        data-week="10"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-orange-700 text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            Weeks 8–10 · System Configuration
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary mb-2">
+            Week 10 – MS Word & Paint Basics
+          </h1>
+          <p class="text-sm text-gray-600">
+            Producing formatted documents and simple annotated images.
+          </p>
+        </div>
+
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-orange-100 text-orange-800 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+        >
+          Week 10 · Productivity Tools
+        </span>
+
+        <div class="grid grid-cols-3 gap-6 mt-4">
+          <div class="col-span-2">
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Learning Goals
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Create and format professional documents in Microsoft
+                  Word</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Insert tables, lists, and export to PDF</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Use Paint to crop images and add simple annotations</span>
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Key Steps
+            </h3>
+            <ul class="space-y-2 text-xs text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Create a new Word document for a short lab report.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Apply Heading styles, bullet and numbered lists.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Insert a table summarising hardware components.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Export the document as a PDF file.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Use Paint to crop and annotate a screenshot with arrows and
+                  text.</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <aside
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 shadow-lg"
+          >
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Evidence Required
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>PDF version of a formatted Word document</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Annotated image saved from Paint</span>
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-2 uppercase tracking-wide mt-4"
+            >
+              TA Sign-Off
+            </div>
+            <div class="text-xs text-gray-700 space-y-1">
+              <p>TA Name: ____________________</p>
+              <p>Date: ________________________</p>
+            </div>
+          </aside>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&h=300&fit=crop"
+          alt="Document creation workspace"
+          class="w-full h-32 object-cover rounded-xl shadow-md mt-4"
+        />
+      </section>
+
+      <!-- WEEK 11 PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+        data-week="11"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-red-700 text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            Weeks 11–14 · Advanced Configuration
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary mb-2">
+            Week 11 – Partition Management
+          </h1>
+          <p class="text-sm text-gray-600">
+            Creating, shrinking, extending, and deleting partitions in Disk
+            Management.
+          </p>
+        </div>
+
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-red-100 text-red-800 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+        >
+          Week 11 · Advanced Configuration
+        </span>
+
+        <div class="grid grid-cols-3 gap-6 mt-4">
+          <div class="col-span-2">
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Learning Goals
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Read and interpret disk layouts in Disk Management</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Create new volumes from unallocated space</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Shrink and extend existing volumes appropriately</span>
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Key Steps
+            </h3>
+            <ul class="space-y-2 text-xs text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Open Disk Management and document existing partitions.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Create a new simple volume on unallocated space.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Shrink an existing volume to free unallocated space.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Extend a neighbouring volume into freed space.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Avoid modifying system or recovery partitions without
+                  permission.</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <aside
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 shadow-lg"
+          >
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Evidence Required
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Before and after screenshots of Disk Management</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Short explanation of one safe partitioning scenario</span>
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-2 uppercase tracking-wide mt-4"
+            >
+              TA Sign-Off
+            </div>
+            <div class="text-xs text-gray-700 space-y-1">
+              <p>TA Name: ____________________</p>
+              <p>Date: ________________________</p>
+            </div>
+          </aside>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1597852074816-d933c7d2b988?w=800&h=300&fit=crop"
+          alt="Hard drive and storage"
+          class="w-full h-32 object-cover rounded-xl shadow-md mt-4"
+        />
+      </section>
+
+      <!-- WEEK 12 PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+        data-week="12"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-red-700 text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            Weeks 11–14 · Advanced Configuration
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary mb-2">
+            Week 12 – BIOS Access & Boot Media Preparation
+          </h1>
+          <p class="text-sm text-gray-600">
+            Accessing BIOS/UEFI firmware and configuring basic boot options.
+          </p>
+        </div>
+
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-red-100 text-red-800 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+        >
+          Week 12 · Advanced Configuration
+        </span>
+
+        <div class="grid grid-cols-3 gap-6 mt-4">
+          <div class="col-span-2">
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Learning Goals
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Access BIOS/UEFI interface on different PCs</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Locate system information and boot menus</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Change boot order safely</span>
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Key Steps
+            </h3>
+            <ul class="space-y-2 text-xs text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Restart PC and identify BIOS access key (Delete, F2, F10,
+                  etc.).</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Navigate the main information and boot configuration
+                  pages.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Temporarily move USB device to first boot position.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Save changes, test boot, then restore original order.</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <aside
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 shadow-lg"
+          >
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Evidence Required
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Photo of BIOS main screen (with version and date)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Photo of boot order configuration</span>
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-2 uppercase tracking-wide mt-4"
+            >
+              TA Sign-Off
+            </div>
+            <div class="text-xs text-gray-700 space-y-1">
+              <p>TA Name: ____________________</p>
+              <p>Date: ________________________</p>
+            </div>
+          </aside>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=300&fit=crop"
+          alt="BIOS screen"
+          class="w-full h-32 object-cover rounded-xl shadow-md mt-4"
+        />
+      </section>
+
+      <!-- WEEK 13 PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+        data-week="13"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-red-700 text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            Weeks 11–14 · Advanced Configuration
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary mb-2">
+            Week 13 – Command Prompt Essentials
+          </h1>
+          <p class="text-sm text-gray-600">
+            Navigating the file system and running diagnostic commands in cmd.
+          </p>
+        </div>
+
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-red-100 text-red-800 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+        >
+          Week 13 · Command Line
+        </span>
+
+        <div class="grid grid-cols-3 gap-6 mt-4">
+          <div class="col-span-2">
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Learning Goals
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span
+                  >Open Command Prompt with normal and admin privileges</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Navigate directories and manage files via CLI</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Run network and system information commands</span>
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Key Steps
+            </h3>
+            <ul class="space-y-2 text-xs text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Use <code class="bg-gray-200 px-1 rounded">cd</code> and
+                  <code class="bg-gray-200 px-1 rounded">dir</code> to move
+                  through folders.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Create, view, copy, and delete simple text files.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Run <code class="bg-gray-200 px-1 rounded">ipconfig</code>,
+                  <code class="bg-gray-200 px-1 rounded">ping</code>, and
+                  <code class="bg-gray-200 px-1 rounded">systeminfo</code
+                  >.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Record a short history of commands you used.</span>
+              </li>
+            </ul>
+          </div>
+
+          <aside
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 shadow-lg"
+          >
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Evidence Required
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Screenshots showing successful commands</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span
+                  >Written explanation of one troubleshooting scenario using
+                  cmd</span
+                >
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-2 uppercase tracking-wide mt-4"
+            >
+              TA Sign-Off
+            </div>
+            <div class="text-xs text-gray-700 space-y-1">
+              <p>TA Name: ____________________</p>
+              <p>Date: ________________________</p>
+            </div>
+          </aside>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=800&h=300&fit=crop"
+          alt="Command line interface"
+          class="w-full h-32 object-cover rounded-xl shadow-md mt-4"
+        />
+      </section>
+
+      <!-- WEEK 14 PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+        data-week="14"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-red-700 text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            Weeks 11–14 · Advanced Configuration
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary mb-2">
+            Week 14 – Networking Basics
+          </h1>
+          <p class="text-sm text-gray-600">
+            Wi-Fi configuration, Ethernet cable crimping, and PC-to-PC
+            connection.
+          </p>
+        </div>
+
+        <span
+          class="inline-flex items-center gap-2 px-4 py-2 bg-red-100 text-red-800 rounded-full text-xs font-bold uppercase tracking-wider mb-4"
+        >
+          Week 14 · Networking
+        </span>
+
+        <div class="grid grid-cols-3 gap-6 mt-4">
+          <div class="col-span-2">
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Learning Goals
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-700 mb-5">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Configure Wi-Fi and Bluetooth connections</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Crimp CAT5e/CAT6 cables using the T-568B standard</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Test cable continuity using a cable tester</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold mt-1">▪</span>
+                <span>Configure static IPs for a direct PC-to-PC link</span>
+              </li>
+            </ul>
+
+            <h3
+              class="font-bold text-sm text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Key Steps
+            </h3>
+            <ul class="space-y-2 text-xs text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Connect to a Wi-Fi access point and verify internet
+                  access.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Strip cable jacket and arrange pairs in T-568B order.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Crimp RJ-45 connectors and test with a cable tester.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span
+                  >Assign static IP addresses and
+                  <code class="bg-gray-200 px-1 rounded">ping</code> between
+                  PCs.</span
+                >
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gray-400">☐</span>
+                <span>Transfer a test file using file sharing.</span>
+              </li>
+            </ul>
+          </div>
+
+          <aside
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 shadow-lg"
+          >
+            <div
+              class="font-bold text-xs text-gray-800 mb-3 uppercase tracking-wide"
+            >
+              Evidence Required
+            </div>
+            <ul class="space-y-2 text-xs text-gray-700 mb-4">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Photo of correctly crimped cable</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Photo of cable tester indicating success</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600">📸</span>
+                <span>Screenshot of successful ping between PCs</span>
+              </li>
+            </ul>
+
+            <div
+              class="font-bold text-xs text-gray-800 mb-2 uppercase tracking-wide mt-4"
+            >
+              TA Sign-Off
+            </div>
+            <div class="text-xs text-gray-700 space-y-1">
+              <p>TA Name: ____________________</p>
+              <p>Date: ________________________</p>
+            </div>
+          </aside>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&h=300&fit=crop"
+          alt="Network cables and connections"
+          class="w-full h-32 object-cover rounded-xl shadow-md mt-4"
+        />
+      </section>
+
+      <!-- LAB RUBRIC & SAFETY PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-primary text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            COT201 · Assessment & Safety
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary">
+            Laboratory Assessment Rubric & Safety Guidelines
+          </h1>
+        </div>
+
+        <h2
+          class="font-bold text-base text-gray-800 mb-3 uppercase tracking-wide"
+        >
+          Weekly Lab Assessment Rubric
+        </h2>
+        <p
+          class="text-sm leading-relaxed text-gray-700 bg-blue-50 p-4 rounded-xl mb-5"
+        >
+          Each laboratory session is marked out of
+          <span class="font-bold text-blue-900">10 points</span> using the
+          criteria below. A passing score is
+          <span class="font-bold text-blue-900">7/10 (70%)</span>. Your final
+          lab grade is the average of all 14 weekly lab scores.
+        </p>
+
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <div
+            class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-200 shadow-sm"
+          >
+            <div class="font-bold text-sm text-gray-900 mb-2">
+              Preparedness (0–2 pts)
+            </div>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              <span class="font-semibold">0</span> – Unprepared, missing manual
+              or materials.<br />
+              <span class="font-semibold">1</span> – Mostly prepared, minor
+              gaps.<br />
+              <span class="font-semibold">2</span> – Fully prepared, on time and
+              organised.
+            </p>
+          </div>
+
+          <div
+            class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 border border-green-200 shadow-sm"
+          >
+            <div class="font-bold text-sm text-gray-900 mb-2">
+              Procedure Adherence (0–2 pts)
+            </div>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              <span class="font-semibold">0</span> – Skips steps or works in
+              incorrect order.<br />
+              <span class="font-semibold">1</span> – Follows most steps
+              correctly.<br />
+              <span class="font-semibold">2</span> – Precise adherence to the
+              written procedure.
+            </p>
+          </div>
+
+          <div
+            class="bg-gradient-to-br from-purple-50 to-violet-50 rounded-xl p-4 border border-purple-200 shadow-sm"
+          >
+            <div class="font-bold text-sm text-gray-900 mb-2">
+              Technical Accuracy (0–2 pts)
+            </div>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              <span class="font-semibold">0</span> – Multiple errors or
+              incorrect results.<br />
+              <span class="font-semibold">1</span> – Minor errors; mostly
+              correct.<br />
+              <span class="font-semibold">2</span> – Accurate results and
+              correct execution.
+            </p>
+          </div>
+
+          <div
+            class="bg-gradient-to-br from-yellow-50 to-amber-50 rounded-xl p-4 border border-yellow-200 shadow-sm"
+          >
+            <div class="font-bold text-sm text-gray-900 mb-2">
+              Documentation (0–2 pts)
+            </div>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              <span class="font-semibold">0</span> – Incomplete or missing notes
+              and evidence.<br />
+              <span class="font-semibold">1</span> – Adequate documentation.<br />
+              <span class="font-semibold">2</span> – Thorough, clear notes and
+              required evidence.
+            </p>
+          </div>
+
+          <div
+            class="col-span-2 bg-gradient-to-br from-red-50 to-orange-50 rounded-xl p-4 border border-red-200 shadow-sm"
+          >
+            <div class="font-bold text-sm text-gray-900 mb-2">
+              Safety & Best Practices (0–2 pts)
+            </div>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              <span class="font-semibold">0</span> – Unsafe practices
+              observed.<br />
+              <span class="font-semibold">1</span> – Generally safe but needs
+              reminders.<br />
+              <span class="font-semibold">2</span> – Exemplary safety and neat
+              workspace.
+            </p>
+          </div>
+        </div>
+
+        <h2
+          class="font-bold text-base text-gray-800 mb-3 uppercase tracking-wide mt-6"
+        >
+          Laboratory Safety & Best Practices
+        </h2>
+        <div class="bg-red-50 border-l-4 border-red-600 p-4 rounded-xl mb-4">
+          <ul class="space-y-2 text-sm text-gray-800">
+            <li class="flex items-start gap-2">
+              <span class="text-red-600 font-bold">⚠️</span>
+              <span
+                ><strong>Power down before opening:</strong> Always shut down
+                and unplug the PC before opening the case.</span
+              >
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-600 font-bold">⚠️</span>
+              <span
+                ><strong>ESD protection:</strong> Use an ESD strap or frequently
+                touch a grounded metal object.</span
+              >
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-600 font-bold">⚠️</span>
+              <span
+                ><strong>Never open PSUs:</strong> Power supply units contain
+                dangerous capacitors; do not open them.</span
+              >
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-600 font-bold">⚠️</span>
+              <span
+                ><strong>Organised cable management:</strong> Keep cables neat
+                to maintain airflow and reduce hazards.</span
+              >
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-600 font-bold">⚠️</span>
+              <span
+                ><strong>Handle components by edges:</strong> Avoid touching
+                pins, contacts, or chips directly.</span
+              >
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-red-600 font-bold">⚠️</span>
+              <span
+                ><strong>Document every change:</strong> Record all hardware and
+                software modifications with dates.</span
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div
+          class="bg-amber-50 border-l-4 border-amber-600 p-4 rounded-xl text-xs text-gray-800"
+        >
+          <strong class="text-amber-900">🚨 Emergency Procedures:</strong> In
+          case of electrical shock, fire, or component damage, immediately power
+          off equipment at the wall outlet or circuit breaker. Do not touch
+          energised equipment. Inform your instructor at once.
+        </div>
+      </section>
+
+      <!-- LAB NOTES & GENERAL DOCUMENTATION PAGE -->
+      <section
+        class="page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative"
+      >
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div
+            class="text-primary text-xs uppercase tracking-widest font-semibold mb-2"
+          >
+            COT201 · Laboratory Notes
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary">
+            General Laboratory Notes & Documentation
+          </h1>
+        </div>
+
+        <p class="text-sm leading-relaxed text-gray-700 mb-6">
+          Use the sections below to capture key observations, troubleshooting
+          steps, and additional insights that cut across multiple weeks. These
+          notes are helpful when revising for practical exams or writing formal
+          reports.
+        </p>
+
+        <div class="space-y-6">
+          <div>
+            <div
+              class="font-bold text-sm text-gray-900 mb-2 uppercase tracking-wide"
+            >
+              Cross-Week Observations
+            </div>
+            <div class="space-y-2">
+              <div class="h-3 border-b border-gray-300"></div>
+              <div class="h-3 border-b border-gray-300"></div>
+              <div class="h-3 border-b border-gray-300"></div>
+              <div class="h-3 border-b border-gray-300"></div>
+              <div class="h-3 border-b border-gray-300"></div>
+              <div class="h-3 border-b border-gray-300"></div>
+              <div class="h-3 border-b border-gray-300"></div>
+            </div>
+          </div>
+
+          <div>
+            <div
+              class="font-bold text-sm text-gray-900 mb-2 uppercase tracking-wide"
+            >
+              Troubleshooting Patterns
+            </div>
+            <div class="space-y-2">
+              <div class="h-3 border-b border-gray-300"></div>
+              <div class="h-3 border-b border-gray-300"></div>
+              <div class="h-3 border-b border-gray-300"></div>
+              <div class="h-3 border-b border-gray-300"></div>
+              <div class="h-3 border-b border-gray-300"></div>
+              <div class="h-3 border-b border-gray-300"></div>
+              <div class="h-3 border-b border-gray-300"></div>
+            </div>
+          </div>
+
+          <div>
+            <div
+              class="font-bold text-sm text-gray-900 mb-2 uppercase tracking-wide"
+            >
+              Questions to Ask Your Instructor
+            </div>
+            <div class="space-y-2">
+              <div class="h-3 border-b border-gray-300"></div>
+              <div class="h-3 border-b border-gray-300"></div>
+              <div class="h-3 border-b border-gray-300"></div>
+              <div class="h-3 border-b border-gray-300"></div>
+              <div class="h-3 border-b border-gray-300"></div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-yellow-50 to-amber-50 border-l-4 border-accent p-5 rounded-xl mt-6"
+        >
+          <p class="text-sm text-gray-800 leading-relaxed italic">
+            "The best way to learn computer hardware is through hands-on
+            practice. Every component you install, every system you configure,
+            and every problem you solve builds irreplaceable practical
+            knowledge."
+          </p>
+          <span class="block mt-3 text-sm font-bold text-amber-900"
+            >— COT201 Laboratory Manual</span
+          >
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Week definitions
+      const weeks = [
+        { number: 1, title: "General PC System Tour" },
+        { number: 2, title: "Motherboard Anatomy" },
+        { number: 3, title: "CPU Families & Features" },
+        { number: 4, title: "Memory Modules (RAM vs ROM)" },
+        { number: 5, title: "Input/Output Devices & Drivers" },
+        {
+          number: 6,
+          title: "Bootable USB Creation & Windows Install (Part 1)",
+        },
+        { number: 7, title: "Disk Partitioning & Windows Install (Part 2)" },
+        { number: 8, title: "OS Maintenance & Security Basics" },
+        {
+          number: 9,
+          title: "Software Installation & Reading PC Specifications",
+        },
+        { number: 10, title: "MS Word & Paint Basics" },
+        { number: 11, title: "Partition Management" },
+        { number: 12, title: "BIOS Access & Boot Media Preparation" },
+        { number: 13, title: "Command Prompt Essentials" },
+        { number: 14, title: "Networking Basics" },
+      ];
+
+      // Create answer lines
+      function createAnswerLines(count) {
+        let html = "";
+        for (let i = 0; i < count; i++) {
+          html += '<div class="h-3 border-b border-gray-300 mb-2"></div>';
+        }
+        return html;
+      }
+
+      // Create questionnaire page
+      function createQuestionnairePage(week) {
+        const section = document.createElement("section");
+        section.className =
+          "page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative";
+        section.innerHTML = `
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div class="text-indigo-700 text-xs uppercase tracking-widest font-semibold mb-2">
+            COT201 · Week ${week.number} Questionnaire
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary mb-2">Week ${
+            week.number
+          } – Reflection & Questionnaire</h1>
+          <p class="text-sm text-gray-600">${week.title}</p>
+        </div>
+
+        <p class="text-sm leading-relaxed mb-5 text-gray-700 bg-indigo-50 p-4 rounded-xl border-l-4 border-indigo-600">
+          <span class="font-bold text-indigo-900">📝 Instructions:</span> Answer the questions below carefully. Use complete sentences, correct technical terms, and specific examples from this week's laboratory activities.
+        </p>
+
+        <ol class="space-y-4 text-sm text-gray-800 mb-6 pl-5">
+          <li class="leading-relaxed"><strong>1.</strong> In your own words, summarise the main concepts you studied in Week ${
+            week.number
+          }.</li>
+          <li class="leading-relaxed"><strong>2.</strong> Describe one hands-on task you completed. What were the key steps and why were they important?</li>
+          <li class="leading-relaxed"><strong>3.</strong> Identify two challenges or mistakes you encountered. How did you resolve them, or how will you avoid them in future?</li>
+          <li class="leading-relaxed"><strong>4.</strong> Explain one safety rule that was especially important for this week's practical work.</li>
+          <li class="leading-relaxed"><strong>5.</strong> How does this week's topic relate to real-world computer systems used at the University of Buea or in industry?</li>
+        </ol>
+
+        <div class="mt-4">
+          ${createAnswerLines(18)}
+        </div>
+      `;
+        return section;
+      }
+
+      // Create report page
+      function createReportPage(week) {
+        const section = document.createElement("section");
+        section.className =
+          "page w-[210mm] min-h-[297mm] mx-auto mb-5 bg-white shadow-2xl p-12 relative";
+        section.innerHTML = `
+        <div class="border-b-2 border-gray-300 pb-4 mb-6">
+          <div class="text-teal-700 text-xs uppercase tracking-widest font-semibold mb-2">
+            COT201 · Week ${week.number} Laboratory Report
+          </div>
+          <h1 class="font-serif text-4xl font-bold text-primary mb-2">Week ${
+            week.number
+          } – Laboratory Report</h1>
+          <p class="text-sm text-gray-600">${week.title}</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-6 text-sm">
+          <div class="bg-gray-50 p-3 rounded-lg">
+            <span class="font-bold text-gray-700">Student Name:</span> _______________________________
+          </div>
+          <div class="bg-gray-50 p-3 rounded-lg">
+            <span class="font-bold text-gray-700">Matricule:</span> _______________________________
+          </div>
+          <div class="bg-gray-50 p-3 rounded-lg">
+            <span class="font-bold text-gray-700">Lab Group:</span> _______________________________
+          </div>
+          <div class="bg-gray-50 p-3 rounded-lg">
+            <span class="font-bold text-gray-700">Date:</span> _______________________________
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <div class="font-bold text-sm text-gray-800 mb-2 uppercase tracking-wide">1. Objectives</div>
+            <div class="bg-gray-50 rounded-lg p-3 border border-gray-200">
+              ${createAnswerLines(4)}
+            </div>
+          </div>
+
+          <div>
+            <div class="font-bold text-sm text-gray-800 mb-2 uppercase tracking-wide">2. Equipment & Software Used</div>
+            <div class="bg-gray-50 rounded-lg p-3 border border-gray-200">
+              ${createAnswerLines(4)}
+            </div>
+          </div>
+
+          <div>
+            <div class="font-bold text-sm text-gray-800 mb-2 uppercase tracking-wide">3. Procedure Summary</div>
+            <div class="bg-gray-50 rounded-lg p-3 border border-gray-200">
+              ${createAnswerLines(6)}
+            </div>
+          </div>
+
+          <div>
+            <div class="font-bold text-sm text-gray-800 mb-2 uppercase tracking-wide">4. Results & Observations</div>
+            <div class="bg-gray-50 rounded-lg p-3 border border-gray-200">
+              ${createAnswerLines(5)}
+            </div>
+          </div>
+
+          <div>
+            <div class="font-bold text-sm text-gray-800 mb-2 uppercase tracking-wide">5. Difficulties & Troubleshooting</div>
+            <div class="bg-gray-50 rounded-lg p-3 border border-gray-200">
+              ${createAnswerLines(4)}
+            </div>
+          </div>
+
+          <div>
+            <div class="font-bold text-sm text-gray-800 mb-2 uppercase tracking-wide">6. Conclusion & Reflection</div>
+            <div class="bg-gray-50 rounded-lg p-3 border border-gray-200">
+              ${createAnswerLines(4)}
+            </div>
+          </div>
+
+          <div>
+            <div class="font-bold text-sm text-gray-800 mb-2 uppercase tracking-wide">TA Comments & Signature</div>
+            <div class="bg-yellow-50 rounded-lg p-3 border border-yellow-200">
+              ${createAnswerLines(3)}
+            </div>
+          </div>
+        </div>
+      `;
+        return section;
+      }
+
+      // Initialize on page load
+      window.addEventListener("DOMContentLoaded", () => {
+        const manual = document.getElementById("manual");
+        const weekPages = Array.from(
+          document.querySelectorAll(".page[data-week]")
+        );
+
+        // Insert questionnaire and report pages after each week page
+        weekPages.forEach((weekPage) => {
+          const weekNumber = Number(weekPage.getAttribute("data-week"));
+          const weekMeta = weeks.find((w) => w.number === weekNumber);
+          if (!weekMeta) return;
+
+          const questionnaire = createQuestionnairePage(weekMeta);
+          const report = createReportPage(weekMeta);
+
+          // Insert after the current week page
+          if (weekPage.nextSibling) {
+            manual.insertBefore(report, weekPage.nextSibling);
+            manual.insertBefore(questionnaire, report);
+          } else {
+            manual.appendChild(questionnaire);
+            manual.appendChild(report);
+          }
+        });
+
+        // PDF Download functionality
+        const downloadBtn = document.getElementById("download-btn");
+        downloadBtn.addEventListener("click", async () => {
+          downloadBtn.disabled = true;
+          downloadBtn.textContent = "⏳ Generating PDF...";
+
+          // Wait for Tailwind to fully load
+          await new Promise((resolve) => setTimeout(resolve, 500));
+
+          const element = document.getElementById("manual");
+          const pages = element.querySelectorAll(".page");
+
+          // Create PDF with first page
+          const opt = {
+            margin: 0,
+            filename: "COT201_Workshop_Practice_I_Lab_Manual.pdf",
+            image: { type: "jpeg", quality: 0.95 },
+            html2canvas: {
+              scale: 2,
+              useCORS: true,
+              letterRendering: true,
+              logging: false,
+              windowWidth: 794, // A4 width in pixels at 96 DPI
+              windowHeight: 1123, // A4 height in pixels at 96 DPI
+            },
+            jsPDF: {
+              unit: "mm",
+              format: "a4",
+              orientation: "portrait",
+              compress: true,
+            },
+          };
+
+          try {
+            // Generate PDF page by page
+            const pdf = html2pdf().set(opt).from(pages[0]);
+            let worker = await pdf.toPdf().get("pdf");
+
+            // Add remaining pages
+            for (let i = 1; i < pages.length; i++) {
+              downloadBtn.textContent = `⏳ Processing page ${i + 1}/${
+                pages.length
+              }...`;
+              worker.addPage();
+              const canvas = await html2canvas(pages[i], {
+                scale: 2,
+                useCORS: true,
+                letterRendering: true,
+                logging: false,
+                windowWidth: 794,
+                windowHeight: 1123,
+              });
+              const imgData = canvas.toDataURL("image/jpeg", 0.95);
+              worker.addImage(imgData, "JPEG", 0, 0, 210, 297);
+            }
+
+            worker.save("COT201_Workshop_Practice_I_Lab_Manual.pdf");
+
+            downloadBtn.textContent = "✅ PDF Downloaded!";
+            setTimeout(() => {
+              downloadBtn.textContent = "📥 Download PDF";
+              downloadBtn.disabled = false;
+            }, 3000);
+          } catch (error) {
+            console.error("PDF generation error:", error);
+            downloadBtn.textContent = "❌ Error - Try Again";
+            setTimeout(() => {
+              downloadBtn.textContent = "📥 Download PDF";
+              downloadBtn.disabled = false;
+            }, 3000);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
